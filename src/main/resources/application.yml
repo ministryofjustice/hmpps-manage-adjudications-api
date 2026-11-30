@@ -29,6 +29,8 @@ spring:
     open-in-view: false
     show-sql: false
     generate-ddl: false
+    properties:
+      hibernate.xml_mapping_enabled: false
     hibernate:
       ddl-auto: none
     database-platform: org.hibernate.dialect.PostgreSQLDialect
