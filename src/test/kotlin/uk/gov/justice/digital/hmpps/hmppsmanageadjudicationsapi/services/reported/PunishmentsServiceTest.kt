@@ -1483,7 +1483,10 @@ class PunishmentsServiceTest : ReportedAdjudicationTestBase() {
         Punishment(
           id = 1,
           type = PunishmentType.EXCLUSION_WORK,
-          schedule = mutableListOf(PunishmentSchedule(id = 1, duration = 1, suspendedUntil = LocalDate.now())),
+          schedule = mutableListOf(
+            PunishmentSchedule(id = 1, duration = 1, suspendedUntil = LocalDate.now())
+              .also { it.createDateTime = DATE_TIME_OF_INCIDENT },
+          ),
         ),
       )
 

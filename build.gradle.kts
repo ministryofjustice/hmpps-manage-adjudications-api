@@ -3,7 +3,7 @@ import uk.gov.justice.digital.hmpps.gradle.PortForwardRedisTask
 import uk.gov.justice.digital.hmpps.gradle.RevealSecretsTask
 
 plugins {
-  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.0"
+  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.2"
   id("jacoco")
   kotlin("plugin.spring") version "2.4.21"
   kotlin("plugin.jpa") version "2.4.21"
@@ -12,6 +12,10 @@ plugins {
 
 configurations {
   testImplementation { exclude(group = "org.junit.vintage") }
+  configureEach {
+    // Entity mappings use annotations. Hibernate does not need the JAXB XML provider (CVE-2026-92877).
+    exclude(group = "org.glassfish.jaxb", module = "jaxb-runtime")
+  }
 }
 
 repositories {
@@ -19,12 +23,12 @@ repositories {
   mavenCentral()
 }
 
-extra["jackson-2-bom.version"] = "2.22.3"
-extra["jackson-bom.version"] = "3.2.3"
+extra["jackson-2-bom.version"] = "2.22.4"
+extra["jackson-bom.version"] = "3.3.0"
 extra["logback.version"] = "1.6.5"
 extra["netty.version"] = "4.2.18.Final"
 extra["httpcore5.version"] = "5.4.3"
-extra["postgresql.version"] = "42.7.14"
+extra["postgresql.version"] = "42.7.15"
 
 dependencies {
   implementation("org.springframework.boot:spring-boot-starter-webflux")
@@ -34,7 +38,7 @@ dependencies {
   implementation("org.springframework.boot:spring-boot-starter-oauth2-client")
   implementation("org.springframework.boot:spring-boot-starter-data-jpa")
   implementation("org.springframework.boot:spring-boot-starter-actuator")
-  implementation("tools.jackson.module:jackson-module-kotlin:3.3.0")
+  implementation("tools.jackson.module:jackson-module-kotlin")
   implementation("com.fasterxml.jackson.module:jackson-module-kotlin")
   implementation("org.apache.commons:commons-text:1.15.0")
   implementation("io.swagger:swagger-annotations:1.6.17")
