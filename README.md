@@ -97,6 +97,21 @@ For running locally against docker instances of the following services:
 ### Tests
 The integration tests use containers and no longer require docker compose files.  To test `./gradlew check`
 
+Before running the tests:
+
+- Docker must be running. The build needs Java 25.
+- Ports 5432 (Postgres) and 4566 (LocalStack) should be free. The tests start their own Postgres and
+  LocalStack containers only if nothing is already listening on those ports. Otherwise they use whatever
+  is there, such as a container from another project or from `docker-compose-local.yml`. The tests delete
+  adjudications data, so do not point them at a database you want to keep. To check:
+  `lsof -nP -iTCP:5432 -iTCP:4566 -sTCP:LISTEN`
+- The first run downloads the `postgres:18` and `localstack/localstack:community-archive` images, about
+  2.5 GB once unpacked. Gradle shows no download progress, so the first integration test can appear to hang
+  for several minutes. To download the images first:
+  `docker pull postgres:18 && docker pull localstack/localstack:community-archive`
+
+In CI, the pipeline provides Postgres and LocalStack itself and the tests use those.
+
 ### Running locally
 `./gradlew bootRun --args='--spring.profiles.active=dev-local'`
 
