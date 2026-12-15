@@ -52,7 +52,6 @@ enum class OicHearingType {
 @Table(name = "hearing")
 data class Hearing(
   override val id: Long? = null,
-  var locationId: Long? = null,
   var locationUuid: UUID,
   var dateTimeOfHearing: LocalDateTime,
   @field:Length(max = 6)
@@ -71,7 +70,6 @@ data class Hearing(
 ) : BaseEntity() {
   fun toDto(): HearingDto = HearingDto(
     id = this.id,
-    locationId = this.locationId,
     locationUuid = this.locationUuid,
     dateTimeOfHearing = this.dateTimeOfHearing,
     oicHearingType = this.oicHearingType,

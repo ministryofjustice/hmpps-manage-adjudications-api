@@ -38,11 +38,12 @@ import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.dtos.IncidentRol
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.Gender
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.security.ForbiddenException
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.services.draft.DraftAdjudicationService
+import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.LOCATION_UUID_1
+import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.LOCATION_UUID_2
+import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.LOCATION_UUID_3
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.util.UUID
-
-private const val LOCATION_1 = "0194ac91-b762-7baf-a52e-725d34f05a78"
 
 @WebMvcTest(
   DraftAdjudicationController::class,
@@ -63,7 +64,6 @@ class DraftAdjudicationControllerTest : TestControllerBase() {
           gender = any(),
           agencyId = anyString(),
           overrideAgencyId = anyOrNull(),
-          locationId = anyLong(),
           dateTimeOfIncident = any(),
           dateTimeOfDiscovery = anyOrNull(),
           offenderBookingId = anyOrNull(),
@@ -85,8 +85,7 @@ class DraftAdjudicationControllerTest : TestControllerBase() {
       startANewAdjudication(
         prisonerNumber = "A12345",
         agencyId = "MDI",
-        locationId = 1,
-        locationUuid = UUID.fromString(LOCATION_1),
+        locationUuid = LOCATION_UUID_1,
         dateTimeOfIncident = DATE_TIME_OF_INCIDENT,
         dateTimeOfDiscovery = null,
         incidentRole = INCIDENT_ROLE_WITH_ALL_VALUES_REQUEST,
@@ -98,10 +97,9 @@ class DraftAdjudicationControllerTest : TestControllerBase() {
         gender = Gender.MALE,
         agencyId = "MDI",
         overrideAgencyId = null,
-        locationId = 1,
         dateTimeOfIncident = DATE_TIME_OF_INCIDENT,
         dateTimeOfDiscovery = null,
-        locationUuid = UUID.fromString(LOCATION_1),
+        locationUuid = LOCATION_UUID_1,
       )
     }
 
@@ -111,8 +109,7 @@ class DraftAdjudicationControllerTest : TestControllerBase() {
       startANewAdjudication(
         prisonerNumber = "A12345",
         agencyId = "MDI",
-        locationId = 1,
-        locationUuid = UUID.fromString(LOCATION_1),
+        locationUuid = LOCATION_UUID_1,
         dateTimeOfIncident = DATE_TIME_OF_INCIDENT,
         dateTimeOfDiscovery = null,
         incidentRole = INCIDENT_ROLE_WITH_ALL_VALUES_REQUEST,
@@ -121,8 +118,7 @@ class DraftAdjudicationControllerTest : TestControllerBase() {
         .andExpect(jsonPath("draftAdjudication.id").isNumber)
         .andExpect(jsonPath("draftAdjudication.adjudicationNumber").doesNotExist())
         .andExpect(jsonPath("draftAdjudication.prisonerNumber").value("A12345"))
-        .andExpect(jsonPath("draftAdjudication.incidentDetails.locationId").value(3))
-        .andExpect(jsonPath("draftAdjudication.incidentDetails.locationUuid").value("0194ac91-0968-75b1-b304-73e905ab934d"))
+        .andExpect(jsonPath("draftAdjudication.incidentDetails.locationUuid").value(LOCATION_UUID_3.toString()))
         .andExpect(jsonPath("draftAdjudication.incidentDetails.dateTimeOfIncident").value("2010-10-12T10:00:00"))
         .andExpect(jsonPath("draftAdjudication.incidentDetails.handoverDeadline").value("2010-10-14T10:00:00"))
     }
@@ -142,14 +138,13 @@ class DraftAdjudicationControllerTest : TestControllerBase() {
     private fun startANewAdjudication(
       prisonerNumber: String? = null,
       agencyId: String = "MDI",
-      locationId: Long? = null,
-      locationUuid: UUID = UUID.fromString(LOCATION_1),
+      locationUuid: UUID = LOCATION_UUID_1,
       dateTimeOfIncident: LocalDateTime? = null,
       dateTimeOfDiscovery: LocalDateTime? = null,
       incidentRole: IncidentRoleRequest? = null,
     ): ResultActions {
       val jsonBody =
-        if ((locationId == null) && dateTimeOfIncident == null && prisonerNumber == null) {
+        if (dateTimeOfIncident == null && prisonerNumber == null) {
           ""
         } else {
           objectMapper.writeValueAsString(
@@ -157,7 +152,6 @@ class DraftAdjudicationControllerTest : TestControllerBase() {
               "prisonerNumber" to prisonerNumber,
               "gender" to Gender.MALE.name,
               "agencyId" to agencyId,
-              "locationId" to locationId,
               "locationUuid" to locationUuid,
               "dateTimeOfIncident" to dateTimeOfIncident,
               "incidentRole" to incidentRole,
@@ -242,8 +236,7 @@ class DraftAdjudicationControllerTest : TestControllerBase() {
           prisonerNumber = "A12345",
           gender = Gender.MALE,
           incidentDetails = IncidentDetailsDto(
-            locationId = 1L,
-            locationUuid = UUID.fromString(LOCATION_1),
+            locationUuid = LOCATION_UUID_1,
             dateTimeOfIncident = DATE_TIME_OF_INCIDENT,
             dateTimeOfDiscovery = DATE_TIME_OF_INCIDENT,
             handoverDeadline = DATE_TIME_DRAFT_ADJUDICATION_HANDOVER_DEADLINE,
@@ -259,8 +252,7 @@ class DraftAdjudicationControllerTest : TestControllerBase() {
         .andExpect(jsonPath("$.draftAdjudication.prisonerNumber").value("A12345"))
         .andExpect(jsonPath("$.draftAdjudication.incidentDetails.dateTimeOfIncident").value("2010-10-12T10:00:00"))
         .andExpect(jsonPath("$.draftAdjudication.incidentDetails.handoverDeadline").value("2010-10-14T10:00:00"))
-        .andExpect(jsonPath("$.draftAdjudication.incidentDetails.locationId").value(1))
-        .andExpect(jsonPath("$.draftAdjudication.incidentDetails.locationUuid").value(LOCATION_1))
+        .andExpect(jsonPath("$.draftAdjudication.incidentDetails.locationUuid").value(LOCATION_UUID_1.toString()))
         .andExpect(
           jsonPath("$.draftAdjudication.incidentRole.roleCode").value(
             INCIDENT_ROLE_WITH_ALL_VALUES_RESPONSE_DTO.roleCode,
@@ -283,8 +275,7 @@ class DraftAdjudicationControllerTest : TestControllerBase() {
           prisonerNumber = "A12345",
           gender = Gender.MALE,
           incidentDetails = IncidentDetailsDto(
-            locationId = 1L,
-            locationUuid = UUID.fromString(LOCATION_1),
+            locationUuid = LOCATION_UUID_1,
             dateTimeOfIncident = DATE_TIME_OF_INCIDENT,
             dateTimeOfDiscovery = DATE_TIME_OF_INCIDENT,
             handoverDeadline = DATE_TIME_DRAFT_ADJUDICATION_HANDOVER_DEADLINE,
@@ -378,7 +369,6 @@ class DraftAdjudicationControllerTest : TestControllerBase() {
       whenever(
         draftAdjudicationService.editIncidentDetails(
           anyLong(),
-          anyLong(),
           any(),
           any(),
           anyOrNull(),
@@ -390,8 +380,7 @@ class DraftAdjudicationControllerTest : TestControllerBase() {
     fun `responds with a unauthorised status code`() {
       editIncidentDetailsRequest(
         1,
-        1,
-        locationUuid = UUID.fromString(LOCATION_1),
+        locationUuid = LOCATION_UUID_1,
         DATE_TIME_OF_INCIDENT,
         DATE_TIME_OF_INCIDENT.plusDays(1),
         INCIDENT_ROLE_WITH_ALL_VALUES_REQUEST,
@@ -404,8 +393,7 @@ class DraftAdjudicationControllerTest : TestControllerBase() {
     fun `makes a call to edit the incident details`() {
       editIncidentDetailsRequest(
         1,
-        2,
-        locationUuid = UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"),
+        locationUuid = LOCATION_UUID_2,
         DATE_TIME_OF_INCIDENT,
         DATE_TIME_OF_INCIDENT.plusDays(1),
         INCIDENT_ROLE_WITH_ALL_VALUES_REQUEST,
@@ -414,8 +402,7 @@ class DraftAdjudicationControllerTest : TestControllerBase() {
 
       verify(draftAdjudicationService).editIncidentDetails(
         1,
-        2,
-        locationUuid = UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"),
+        locationUuid = LOCATION_UUID_2,
         DATE_TIME_OF_INCIDENT,
         DATE_TIME_OF_INCIDENT.plusDays(1),
       )
@@ -426,8 +413,7 @@ class DraftAdjudicationControllerTest : TestControllerBase() {
     fun `returns the incident details`() {
       editIncidentDetailsRequest(
         1,
-        2,
-        locationUuid = UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"),
+        locationUuid = LOCATION_UUID_2,
         DATE_TIME_OF_INCIDENT,
         DATE_TIME_OF_INCIDENT.plusDays(1),
         INCIDENT_ROLE_WITH_ALL_VALUES_REQUEST,
@@ -435,7 +421,7 @@ class DraftAdjudicationControllerTest : TestControllerBase() {
         .andExpect(status().isOk)
         .andExpect(jsonPath("$.draftAdjudication.id").isNumber)
         .andExpect(jsonPath("$.draftAdjudication.prisonerNumber").value("A12345"))
-        .andExpect(jsonPath("$.draftAdjudication.incidentDetails.locationId").value(3))
+        .andExpect(jsonPath("$.draftAdjudication.incidentDetails.locationUuid").value(LOCATION_UUID_3.toString()))
         .andExpect(jsonPath("$.draftAdjudication.incidentDetails.dateTimeOfIncident").value("2010-10-12T10:00:00"))
         .andExpect(jsonPath("$.draftAdjudication.incidentDetails.dateTimeOfDiscovery").value("2010-10-13T10:00:00"))
         .andExpect(jsonPath("$.draftAdjudication.incidentDetails.handoverDeadline").value("2010-10-14T10:00:00"))
@@ -457,7 +443,6 @@ class DraftAdjudicationControllerTest : TestControllerBase() {
       whenever(
         draftAdjudicationService.editIncidentDetails(
           anyLong(),
-          anyLong(),
           any(),
           any(),
           anyOrNull(),
@@ -467,8 +452,7 @@ class DraftAdjudicationControllerTest : TestControllerBase() {
       )
       editIncidentDetailsRequest(
         1,
-        2,
-        locationUuid = UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"),
+        locationUuid = LOCATION_UUID_2,
         DATE_TIME_OF_INCIDENT,
         null,
         INCIDENT_ROLE_WITH_ALL_VALUES_REQUEST,
@@ -478,7 +462,6 @@ class DraftAdjudicationControllerTest : TestControllerBase() {
 
     private fun editIncidentDetailsRequest(
       id: Long,
-      locationId: Long? = null,
       locationUuid: UUID,
       dateTimeOfIncident: LocalDateTime?,
       dateTimeOfDiscovery: LocalDateTime?,
@@ -487,7 +470,6 @@ class DraftAdjudicationControllerTest : TestControllerBase() {
       val body =
         objectMapper.writeValueAsString(
           mapOf(
-            "locationId" to locationId,
             "locationUuid" to locationUuid,
             "dateTimeOfIncident" to dateTimeOfIncident,
             "incidentRole" to incidentRole,
@@ -567,8 +549,7 @@ class DraftAdjudicationControllerTest : TestControllerBase() {
               prisonerNumber = "A12345",
               gender = Gender.MALE,
               incidentDetails = IncidentDetailsDto(
-                locationId = 1,
-                locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
+                locationUuid = LOCATION_UUID_1,
                 dateTimeOfIncident = DATE_TIME_OF_INCIDENT,
                 dateTimeOfDiscovery = DATE_TIME_OF_INCIDENT,
                 handoverDeadline = DATE_TIME_DRAFT_ADJUDICATION_HANDOVER_DEADLINE,
@@ -583,8 +564,7 @@ class DraftAdjudicationControllerTest : TestControllerBase() {
               prisonerNumber = "A12346",
               gender = Gender.MALE,
               incidentDetails = IncidentDetailsDto(
-                locationId = 2,
-                locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2b"),
+                locationUuid = LOCATION_UUID_2,
                 dateTimeOfIncident = DATE_TIME_OF_INCIDENT.plusMonths(1),
                 dateTimeOfDiscovery = DATE_TIME_OF_INCIDENT.plusMonths(1),
                 handoverDeadline = DATE_TIME_DRAFT_ADJUDICATION_HANDOVER_DEADLINE.plusMonths(1),

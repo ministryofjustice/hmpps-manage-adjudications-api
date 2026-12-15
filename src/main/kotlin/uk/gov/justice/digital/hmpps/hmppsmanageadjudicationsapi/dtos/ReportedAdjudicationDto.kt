@@ -217,8 +217,6 @@ data class ReportedWitnessDto(
 data class HearingDto(
   @Schema(description = "The id of the hearing")
   val id: Long? = null,
-  @Schema(description = "The id of the location of the hearing", deprecated = true)
-  val locationId: Long? = null,
   @Schema(description = "The name of the location of the hearing", deprecated = true)
   var locationName: String? = null,
   @Schema(description = "The location uuid of the location the hearing")
@@ -274,8 +272,6 @@ data class HearingSummaryDto(
   val oicHearingType: OicHearingType,
   @Schema(description = "reported adjudication status")
   val status: ReportedAdjudicationStatus,
-  @Schema(description = "internal location id", deprecated = true)
-  val locationId: Long? = null,
   @Schema(description = "Location UUID of the hearing")
   val locationUuid: UUID,
 )

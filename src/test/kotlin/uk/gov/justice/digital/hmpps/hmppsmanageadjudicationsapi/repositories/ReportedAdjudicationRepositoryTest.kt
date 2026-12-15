@@ -36,10 +36,12 @@ import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.Reporte
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.security.UserDetails
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.services.reported.ReportsService.Companion.transferOutAndHearingsToScheduledCutOffDate
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.EntityBuilder
+import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.LOCATION_UUID_1
+import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.LOCATION_UUID_2
+import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.LOCATION_UUID_3
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
-import java.util.*
 
 @DataJpaTest
 @ActiveProfiles("jpa")
@@ -171,8 +173,7 @@ class ReportedAdjudicationRepositoryTest {
         it.hearings.add(
           Hearing(
             dateTimeOfHearing = LocalDateTime.now(),
-            locationId = 1,
-            locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
+            locationUuid = LOCATION_UUID_1,
             agencyId = "",
             chargeNumber = "",
             oicHearingType = OicHearingType.GOV_ADULT,
@@ -215,9 +216,9 @@ class ReportedAdjudicationRepositoryTest {
       )
 
     assertThat(savedEntity)
-      .extracting("locationId", "dateTimeOfIncident", "dateTimeOfDiscovery", "handoverDeadline", "statement")
+      .extracting("locationUuid", "dateTimeOfIncident", "dateTimeOfDiscovery", "handoverDeadline", "statement")
       .contains(
-        adjudication.locationId,
+        adjudication.locationUuid,
         adjudication.dateTimeOfIncident,
         adjudication.dateTimeOfIncident.plusDays(1),
         adjudication.handoverDeadline,
@@ -294,7 +295,7 @@ class ReportedAdjudicationRepositoryTest {
 
     assertThat(savedEntity.hearings).hasSize(1)
       .extracting(
-        "locationId",
+        "locationUuid",
         "dateTimeOfHearing",
         "agencyId",
         "chargeNumber",
@@ -302,7 +303,7 @@ class ReportedAdjudicationRepositoryTest {
       )
       .contains(
         Tuple(
-          adjudication.hearings[0].locationId,
+          adjudication.hearings[0].locationUuid,
           adjudication.hearings[0].dateTimeOfHearing,
           adjudication.hearings[0].agencyId,
           adjudication.hearings[0].chargeNumber,
@@ -762,8 +763,7 @@ class ReportedAdjudicationRepositoryTest {
         it.hearings.add(
           Hearing(
             dateTimeOfHearing = LocalDateTime.now().minusDays(1),
-            locationId = 1,
-            locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2b"),
+            locationUuid = LOCATION_UUID_2,
             agencyId = "",
             oicHearingType = OicHearingType.GOV_ADULT,
             chargeNumber = "",
@@ -773,8 +773,7 @@ class ReportedAdjudicationRepositoryTest {
         it.hearings.add(
           Hearing(
             dateTimeOfHearing = LocalDateTime.now().minusDays(1),
-            locationId = 1,
-            locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2c"),
+            locationUuid = LOCATION_UUID_3,
             agencyId = "",
             oicHearingType = OicHearingType.GOV_ADULT,
             chargeNumber = "",
@@ -1220,8 +1219,7 @@ class ReportedAdjudicationRepositoryTest {
         it.hearings.clear()
         it.hearings.add(
           Hearing(
-            locationId = 1,
-            locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2d"),
+            locationUuid = LOCATION_UUID_1,
             dateTimeOfHearing = LocalDateTime.now(),
             chargeNumber = "12345-2",
             oicHearingType = OicHearingType.GOV_ADULT,

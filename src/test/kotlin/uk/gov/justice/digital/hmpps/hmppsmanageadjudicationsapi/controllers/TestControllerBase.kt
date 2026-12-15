@@ -21,8 +21,9 @@ import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.Gender
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.ReportedAdjudicationStatus
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.services.EventPublishService
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.JwtAuthHelper
+import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.LOCATION_UUID_2
+import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.LOCATION_UUID_3
 import java.time.LocalDateTime
-import java.util.*
 
 @ActiveProfiles("test")
 @Import(JwtAuthHelper::class, ResourceServerConfiguration::class)
@@ -57,8 +58,7 @@ open class TestControllerBase {
         chargeNumber = "1",
         prisonerNumber = "A12345",
         incidentDetails = IncidentDetailsDto(
-          locationId = 2,
-          locationUuid = UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"),
+          locationUuid = LOCATION_UUID_2,
           dateTimeOfIncident = DATE_TIME_OF_INCIDENT,
           dateTimeOfDiscovery = DATE_TIME_OF_INCIDENT,
           handoverDeadline = DATE_TIME_DRAFT_ADJUDICATION_HANDOVER_DEADLINE,
@@ -105,8 +105,7 @@ open class TestControllerBase {
       chargeNumber = "1",
       prisonerNumber = "A12345",
       incidentDetails = IncidentDetailsDto(
-        locationId = 2,
-        locationUuid = UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"),
+        locationUuid = LOCATION_UUID_2,
         dateTimeOfIncident = DATE_TIME_OF_INCIDENT,
         dateTimeOfDiscovery = DATE_TIME_OF_INCIDENT,
         handoverDeadline = DATE_TIME_DRAFT_ADJUDICATION_HANDOVER_DEADLINE,
@@ -164,8 +163,7 @@ open class TestControllerBase {
       prisonerNumber = "A12345",
       gender = Gender.MALE,
       incidentDetails = IncidentDetailsDto(
-        locationId = 3,
-        locationUuid = UUID.fromString("0194ac91-0968-75b1-b304-73e905ab934d"),
+        locationUuid = LOCATION_UUID_3,
         dateTimeOfIncident = DATE_TIME_OF_INCIDENT,
         dateTimeOfDiscovery = DATE_TIME_OF_INCIDENT.plusDays(1),
         handoverDeadline = DATE_TIME_DRAFT_ADJUDICATION_HANDOVER_DEADLINE,
