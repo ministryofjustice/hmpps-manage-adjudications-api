@@ -14,8 +14,8 @@ import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.Gender
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.IncidentDetails
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.IncidentRole
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.security.UserDetails
+import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.LOCATION_UUID_3
 import java.time.LocalDateTime
-import java.util.*
 
 @DataJpaTest
 @ActiveProfiles("jpa")
@@ -48,7 +48,7 @@ class BaseEntityTest {
     gender = Gender.MALE,
     agencyId = "MDI",
     incidentDetails = IncidentDetails(
-      locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2c"),
+      locationUuid = LOCATION_UUID_3,
       dateTimeOfIncident = DEFAULT_DATE_TIME,
       dateTimeOfDiscovery = DEFAULT_DATE_TIME,
       handoverDeadline = DEFAULT_DATE_TIME.plusDays(2),

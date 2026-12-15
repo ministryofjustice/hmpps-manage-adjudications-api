@@ -14,8 +14,8 @@ import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.Evidenc
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.Gender
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.WitnessCode
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.integration.IntegrationTestData.Companion.DEFAULT_YOUTH_OFFENCE
+import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.LOCATION_UUID_1
 import java.time.LocalDateTime
-import java.util.*
 
 @Import(TestOAuth2Config::class)
 class DraftAdjudicationIntTest : SqsIntegrationTestBase() {
@@ -34,7 +34,7 @@ class DraftAdjudicationIntTest : SqsIntegrationTestBase() {
         mapOf(
           "prisonerNumber" to "A12345",
           "agencyId" to "MDI",
-          "locationUuid" to UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
+          "locationUuid" to LOCATION_UUID_1,
           "dateTimeOfIncident" to DATE_TIME_OF_INCIDENT,
           "dateTimeOfDiscovery" to DATE_TIME_OF_INCIDENT.plusDays(1),
         ),
@@ -50,7 +50,7 @@ class DraftAdjudicationIntTest : SqsIntegrationTestBase() {
       .jsonPath("$.draftAdjudication.incidentDetails.dateTimeOfIncident").isEqualTo("2010-10-12T10:00:00")
       .jsonPath("$.draftAdjudication.incidentDetails.dateTimeOfDiscovery").isEqualTo("2010-10-13T10:00:00")
       .jsonPath("$.draftAdjudication.incidentDetails.handoverDeadline").isEqualTo("2010-10-15T10:00:00")
-      .jsonPath("$.draftAdjudication.incidentDetails.locationUuid").isEqualTo(UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"))
+      .jsonPath("$.draftAdjudication.incidentDetails.locationUuid").isEqualTo(LOCATION_UUID_1)
   }
 
   @Test
@@ -62,7 +62,7 @@ class DraftAdjudicationIntTest : SqsIntegrationTestBase() {
         mapOf(
           "prisonerNumber" to "A12345",
           "agencyId" to "MDI",
-          "locationUuid" to UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
+          "locationUuid" to LOCATION_UUID_1,
           "dateTimeOfIncident" to DATE_TIME_OF_INCIDENT,
           "dateTimeOfDiscovery" to DATE_TIME_OF_INCIDENT.plusDays(1),
           "overrideAgencyId" to "BXI",
@@ -288,7 +288,7 @@ class DraftAdjudicationIntTest : SqsIntegrationTestBase() {
       .headers(setHeaders(activeCaseload = testAdjudication.agencyId))
       .bodyValue(
         mapOf(
-          "locationUuid" to UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
+          "locationUuid" to LOCATION_UUID_1,
           "dateTimeOfIncident" to DATE_TIME_OF_INCIDENT.plusMonths(1),
           "dateTimeOfDiscovery" to DATE_TIME_OF_INCIDENT.plusMonths(1).plusDays(1),
         ),
@@ -301,7 +301,7 @@ class DraftAdjudicationIntTest : SqsIntegrationTestBase() {
       .jsonPath("$.draftAdjudication.incidentDetails.dateTimeOfIncident").isEqualTo("2010-11-12T10:00:00")
       .jsonPath("$.draftAdjudication.incidentDetails.dateTimeOfDiscovery").isEqualTo("2010-11-13T10:00:00")
       .jsonPath("$.draftAdjudication.incidentDetails.handoverDeadline").isEqualTo("2010-11-15T10:00:00")
-      .jsonPath("$.draftAdjudication.incidentDetails.locationUuid").isEqualTo(UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"))
+      .jsonPath("$.draftAdjudication.incidentDetails.locationUuid").isEqualTo(LOCATION_UUID_1)
   }
 
   @Test

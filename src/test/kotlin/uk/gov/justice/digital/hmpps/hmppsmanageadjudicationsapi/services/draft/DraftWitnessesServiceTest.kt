@@ -16,7 +16,8 @@ import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.Inciden
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.Offence
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.Witness
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.WitnessCode
-import java.util.*
+import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.LOCATION_UUID_2
+import java.util.Optional
 
 class DraftWitnessesServiceTest : DraftAdjudicationTestBase() {
 
@@ -33,7 +34,7 @@ class DraftWitnessesServiceTest : DraftAdjudicationTestBase() {
       gender = Gender.MALE,
       agencyId = "MDI",
       incidentDetails = DraftAdjudicationServiceTest.incidentDetails(
-        locationUuid = UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"),
+        locationUuid = LOCATION_UUID_2,
         now,
       ),
       incidentRole = DraftAdjudicationServiceTest.incidentRoleWithAllValuesSet(),

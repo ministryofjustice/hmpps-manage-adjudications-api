@@ -32,9 +32,9 @@ import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.Quashed
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.ReferGovReason
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.ReportedAdjudication
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.ReportedAdjudicationStatus
+import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.LOCATION_UUID_1
 import java.time.LocalDate
 import java.time.LocalDateTime
-import java.util.*
 
 class OutcomeServiceTest : ReportedAdjudicationTestBase() {
   private val outcomeService = OutcomeService(
@@ -1272,7 +1272,7 @@ class OutcomeServiceTest : ReportedAdjudicationTestBase() {
           chargeNumber = "1",
           agencyId = "",
           oicHearingType = OicHearingType.GOV,
-          locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
+          locationUuid = LOCATION_UUID_1,
         ),
       )
       it.createdByUserId = ""

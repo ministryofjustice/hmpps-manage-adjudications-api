@@ -16,7 +16,8 @@ import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.DraftAd
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.Gender
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.IncidentStatement
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.Offence
-import java.util.*
+import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.LOCATION_UUID_2
+import java.util.Optional
 
 class DraftDamagesServiceTest : DraftAdjudicationTestBase() {
   private val damagesService =
@@ -32,7 +33,7 @@ class DraftDamagesServiceTest : DraftAdjudicationTestBase() {
       gender = Gender.MALE,
       agencyId = "MDI",
       incidentDetails = DraftAdjudicationServiceTest.incidentDetails(
-        locationUuid = UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"),
+        locationUuid = LOCATION_UUID_2,
         now,
       ),
       incidentRole = DraftAdjudicationServiceTest.incidentRoleWithAllValuesSet(),

@@ -23,8 +23,10 @@ import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.Outcome
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.OutcomeCode
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.ReportedAdjudication
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.ReportedAdjudicationStatus
+import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.LOCATION_UUID_1
+import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.LOCATION_UUID_2
+import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.LOCATION_UUID_3
 import java.time.LocalDateTime
-import java.util.*
 
 class HearingOutcomeServiceTest : ReportedAdjudicationTestBase() {
 
@@ -418,7 +420,7 @@ class HearingOutcomeServiceTest : ReportedAdjudicationTestBase() {
               oicHearingType = OicHearingType.GOV,
               agencyId = "1",
               chargeNumber = "2",
-              locationUuid = UUID.fromString("0194ac91-b762-7baf-a52e-725d34f05a78"),
+              locationUuid = LOCATION_UUID_1,
               oicHearingId = 1,
             ).also { h ->
               h.hearingOutcome = HearingOutcome(
@@ -434,7 +436,7 @@ class HearingOutcomeServiceTest : ReportedAdjudicationTestBase() {
               oicHearingType = OicHearingType.GOV,
               agencyId = "1",
               chargeNumber = "2",
-              locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
+              locationUuid = LOCATION_UUID_1,
               oicHearingId = 1,
             ).also { h ->
               h.hearingOutcome = HearingOutcome(
@@ -465,7 +467,7 @@ class HearingOutcomeServiceTest : ReportedAdjudicationTestBase() {
               oicHearingType = OicHearingType.GOV,
               agencyId = "1",
               chargeNumber = "2",
-              locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2b"),
+              locationUuid = LOCATION_UUID_2,
               oicHearingId = 1,
             ).also { h ->
               h.hearingOutcome = HearingOutcome(
@@ -498,7 +500,7 @@ class HearingOutcomeServiceTest : ReportedAdjudicationTestBase() {
             chargeNumber = "1",
             agencyId = "",
             oicHearingType = OicHearingType.GOV,
-            locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2c"),
+            locationUuid = LOCATION_UUID_3,
           ),
         )
         it.createdByUserId = ""

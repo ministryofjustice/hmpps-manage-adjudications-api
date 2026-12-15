@@ -45,6 +45,8 @@ import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.services.draft.D
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.services.draft.ValidationChecks
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.services.reported.ReportedAdjudicationTestBase
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.EntityBuilder
+import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.LOCATION_UUID_1
+import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.LOCATION_UUID_2
 import java.time.Clock
 import java.time.Instant
 import java.time.LocalDateTime
@@ -79,7 +81,7 @@ class AdjudicationWorkflowServiceTest : ReportedAdjudicationTestBase() {
       reportByUserId = "A_SMITH",
       agencyId = "MDI",
       incidentDetails = IncidentDetails(
-        locationUuid = UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"),
+        locationUuid = LOCATION_UUID_2,
         dateTimeOfIncident = DATE_TIME_OF_INCIDENT,
         dateTimeOfDiscovery = DATE_TIME_OF_INCIDENT.plusDays(1),
         handoverDeadline = DATE_TIME_REPORTED_ADJUDICATION_EXPIRES,
@@ -153,7 +155,7 @@ class AdjudicationWorkflowServiceTest : ReportedAdjudicationTestBase() {
         .contains(
           DATE_TIME_OF_INCIDENT,
           DATE_TIME_REPORTED_ADJUDICATION_EXPIRES,
-          UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"),
+          LOCATION_UUID_2,
         )
       assertThat(createdDraft.incidentRole)
         .extracting(
@@ -232,7 +234,7 @@ class AdjudicationWorkflowServiceTest : ReportedAdjudicationTestBase() {
         gender = Gender.MALE,
         agencyId = "MDI",
         incidentDetails = incidentDetails(
-          locationUuid = UUID.fromString("0194ac91-b762-7baf-a52e-725d34f05a78"),
+          locationUuid = LOCATION_UUID_1,
           incidentTime,
         ),
         incidentRole = incidentRoleWithAllValuesSet(),
@@ -284,7 +286,7 @@ class AdjudicationWorkflowServiceTest : ReportedAdjudicationTestBase() {
           "statement",
         )
         .contains(
-          UUID.fromString("0194ac91-b762-7baf-a52e-725d34f05a78"),
+          LOCATION_UUID_1,
           incidentTime,
           DATE_TIME_REPORTED_ADJUDICATION_EXPIRES,
           INCIDENT_ROLE_CODE,
@@ -355,7 +357,7 @@ class AdjudicationWorkflowServiceTest : ReportedAdjudicationTestBase() {
             gender = Gender.MALE,
             agencyId = "MDI",
             incidentDetails = incidentDetails(
-              locationUuid = UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"),
+              locationUuid = LOCATION_UUID_2,
               now,
             ),
           ).also {
@@ -418,7 +420,7 @@ class AdjudicationWorkflowServiceTest : ReportedAdjudicationTestBase() {
             chargeNumber = "123",
             agencyId = "MDI",
             incidentDetails = incidentDetails(
-              locationUuid = UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"),
+              locationUuid = LOCATION_UUID_2,
               incidentTime,
             ),
             incidentRole = incidentRoleWithNoValuesSet(),
@@ -494,7 +496,7 @@ class AdjudicationWorkflowServiceTest : ReportedAdjudicationTestBase() {
             reportByUserId = "A_SMITH",
             agencyId = "MDI",
             incidentDetails = DraftAdjudicationServiceTest.incidentDetails(
-              locationUuid = UUID.fromString("0194ac91-b762-7baf-a52e-725d34f05a78"),
+              locationUuid = LOCATION_UUID_1,
               clock,
             ),
             incidentRole = DraftAdjudicationServiceTest.incidentRoleWithAllValuesSet(),
@@ -577,7 +579,7 @@ class AdjudicationWorkflowServiceTest : ReportedAdjudicationTestBase() {
           "statement",
         )
         .contains(
-          UUID.fromString("0194ac91-b762-7baf-a52e-725d34f05a78"),
+          LOCATION_UUID_1,
           LocalDateTime.now(clock),
           DATE_TIME_REPORTED_ADJUDICATION_EXPIRES,
           INCIDENT_ROLE_CODE,
@@ -689,7 +691,7 @@ class AdjudicationWorkflowServiceTest : ReportedAdjudicationTestBase() {
             reportByUserId = "A_SMITH",
             agencyId = "MDI",
             incidentDetails = DraftAdjudicationServiceTest.incidentDetails(
-              locationUuid = UUID.fromString("0194ac91-b762-7baf-a52e-725d34f05a78"),
+              locationUuid = LOCATION_UUID_1,
               clock,
             ),
             incidentRole = DraftAdjudicationServiceTest.incidentRoleWithAllValuesSet(),

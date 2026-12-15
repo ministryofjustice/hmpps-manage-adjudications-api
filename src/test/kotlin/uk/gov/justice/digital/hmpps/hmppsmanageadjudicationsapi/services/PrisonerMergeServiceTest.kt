@@ -17,8 +17,10 @@ import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.repositories.Dra
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.repositories.ReportedAdjudicationRepository
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.services.draft.DraftAdjudicationTestBase
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.services.reported.ReportedAdjudicationTestBase
+import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.LOCATION_UUID_1
+import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.LOCATION_UUID_2
+import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.LOCATION_UUID_3
 import java.time.LocalDateTime
-import java.util.*
 
 class PrisonerMergeServiceTest : ReportedAdjudicationTestBase() {
   private val draftAdjudicationRepository: DraftAdjudicationRepository = mock()
@@ -118,7 +120,7 @@ class PrisonerMergeServiceDraftTest : DraftAdjudicationTestBase() {
         dateTimeOfDiscovery = LocalDateTime.now(),
         dateTimeOfIncident = LocalDateTime.now(),
         handoverDeadline = LocalDateTime.now(),
-        locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
+        locationUuid = LOCATION_UUID_1,
       ),
     )
     whenever(draftAdjudicationRepository.findByPrisonerNumber(any())).thenReturn(listOf(fromReport))
@@ -143,7 +145,7 @@ class PrisonerMergeServiceDraftTest : DraftAdjudicationTestBase() {
         dateTimeOfDiscovery = LocalDateTime.now(),
         dateTimeOfIncident = LocalDateTime.now(),
         handoverDeadline = LocalDateTime.now(),
-        locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2b"),
+        locationUuid = LOCATION_UUID_2,
       ),
       incidentRole = IncidentRole(associatedPrisonersNumber = "FROM", associatedPrisonersName = "", roleCode = ""),
     )
@@ -173,7 +175,7 @@ class PrisonerMergeServiceDraftTest : DraftAdjudicationTestBase() {
         dateTimeOfDiscovery = LocalDateTime.now(),
         dateTimeOfIncident = LocalDateTime.now(),
         handoverDeadline = LocalDateTime.now(),
-        locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2c"),
+        locationUuid = LOCATION_UUID_3,
       ),
       offenceDetails = mutableListOf(
         Offence(

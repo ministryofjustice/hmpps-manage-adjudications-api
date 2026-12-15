@@ -26,8 +26,8 @@ import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.Offence
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.Witness
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.WitnessCode
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.security.UserDetails
+import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.LOCATION_UUID_1
 import java.time.LocalDateTime
-import java.util.*
 
 @DataJpaTest
 @ActiveProfiles("jpa")
@@ -207,7 +207,7 @@ class DraftAdjudicationRepositoryTest {
         gender = Gender.MALE,
         agencyId = "MDI",
         incidentDetails = IncidentDetails(
-          locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2f"),
+          locationUuid = LOCATION_UUID_1,
           dateTimeOfIncident = dateTimeOfIncident,
           dateTimeOfDiscovery = dateTimeOfIncident.plusDays(1),
           handoverDeadline = dateTimeOfIncident.plusDays(2),
@@ -226,7 +226,7 @@ class DraftAdjudicationRepositoryTest {
         gender = Gender.MALE,
         agencyId = "LEI",
         incidentDetails = IncidentDetails(
-          locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2f"),
+          locationUuid = LOCATION_UUID_1,
           dateTimeOfIncident = dateTimeOfIncident,
           dateTimeOfDiscovery = dateTimeOfIncident,
           handoverDeadline = dateTimeOfIncident.plusDays(2),
@@ -247,7 +247,7 @@ class DraftAdjudicationRepositoryTest {
         reportByUserId = "A_SMITH",
         agencyId = "MDI",
         incidentDetails = IncidentDetails(
-          locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
+          locationUuid = LOCATION_UUID_1,
           dateTimeOfIncident = dateTimeOfIncident,
           dateTimeOfDiscovery = dateTimeOfIncident.plusDays(1),
           handoverDeadline = dateTimeOfIncident.plusDays(3),
@@ -349,7 +349,7 @@ class DraftAdjudicationRepositoryTest {
     gender = Gender.MALE,
     agencyId = "MDI",
     incidentDetails = IncidentDetails(
-      locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
+      locationUuid = LOCATION_UUID_1,
       dateTimeOfIncident = DEFAULT_DATE_TIME,
       dateTimeOfDiscovery = DEFAULT_DATE_TIME,
       handoverDeadline = DEFAULT_DATE_TIME.plusDays(2),
@@ -368,7 +368,7 @@ class DraftAdjudicationRepositoryTest {
     gender = Gender.MALE,
     agencyId = "MDI",
     incidentDetails = IncidentDetails(
-      locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
+      locationUuid = LOCATION_UUID_1,
       dateTimeOfIncident = DEFAULT_DATE_TIME,
       dateTimeOfDiscovery = DEFAULT_DATE_TIME.plusDays(1),
       handoverDeadline = DEFAULT_DATE_TIME.plusDays(2),

@@ -36,10 +36,12 @@ import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.Reporte
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.security.UserDetails
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.services.reported.ReportsService.Companion.transferOutAndHearingsToScheduledCutOffDate
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.EntityBuilder
+import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.LOCATION_UUID_1
+import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.LOCATION_UUID_2
+import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.LOCATION_UUID_3
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
-import java.util.*
 
 @DataJpaTest
 @ActiveProfiles("jpa")
@@ -171,7 +173,7 @@ class ReportedAdjudicationRepositoryTest {
         it.hearings.add(
           Hearing(
             dateTimeOfHearing = LocalDateTime.now(),
-            locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
+            locationUuid = LOCATION_UUID_1,
             agencyId = "",
             chargeNumber = "",
             oicHearingType = OicHearingType.GOV_ADULT,
@@ -761,7 +763,7 @@ class ReportedAdjudicationRepositoryTest {
         it.hearings.add(
           Hearing(
             dateTimeOfHearing = LocalDateTime.now().minusDays(1),
-            locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2b"),
+            locationUuid = LOCATION_UUID_2,
             agencyId = "",
             oicHearingType = OicHearingType.GOV_ADULT,
             chargeNumber = "",
@@ -771,7 +773,7 @@ class ReportedAdjudicationRepositoryTest {
         it.hearings.add(
           Hearing(
             dateTimeOfHearing = LocalDateTime.now().minusDays(1),
-            locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2c"),
+            locationUuid = LOCATION_UUID_3,
             agencyId = "",
             oicHearingType = OicHearingType.GOV_ADULT,
             chargeNumber = "",
@@ -1217,7 +1219,7 @@ class ReportedAdjudicationRepositoryTest {
         it.hearings.clear()
         it.hearings.add(
           Hearing(
-            locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2d"),
+            locationUuid = LOCATION_UUID_1,
             dateTimeOfHearing = LocalDateTime.now(),
             chargeNumber = "12345-2",
             oicHearingType = OicHearingType.GOV_ADULT,

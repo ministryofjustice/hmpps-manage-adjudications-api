@@ -11,8 +11,8 @@ import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.Hearing
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.OicHearingType
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.OutcomeCode
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.ReportedAdjudicationStatus
+import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.LOCATION_UUID_1
 import java.time.LocalDateTime
-import java.util.*
 
 @Import(TestOAuth2Config::class)
 class HearingOutcomeIntTest : SqsIntegrationTestBase() {
@@ -87,7 +87,7 @@ class HearingOutcomeIntTest : SqsIntegrationTestBase() {
         .headers(setHeaders(username = "ITAG_ALO", roles = listOf("ROLE_ADJUDICATIONS_REVIEWER")))
         .bodyValue(
           mapOf(
-            "locationUuid" to UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
+            "locationUuid" to LOCATION_UUID_1,
             "dateTimeOfHearing" to LocalDateTime.now(),
             "oicHearingType" to OicHearingType.GOV.name,
           ),
@@ -147,7 +147,7 @@ class HearingOutcomeIntTest : SqsIntegrationTestBase() {
         .headers(setHeaders(username = "ITAG_ALO", roles = listOf("ROLE_ADJUDICATIONS_REVIEWER")))
         .bodyValue(
           mapOf(
-            "locationUuid" to UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
+            "locationUuid" to LOCATION_UUID_1,
             "dateTimeOfHearing" to LocalDateTime.now().plusDays(3),
             "oicHearingType" to OicHearingType.GOV.name,
           ),

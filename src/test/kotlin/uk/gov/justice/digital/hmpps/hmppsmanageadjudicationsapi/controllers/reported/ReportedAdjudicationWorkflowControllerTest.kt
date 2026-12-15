@@ -20,7 +20,7 @@ import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.dtos.IncidentSta
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.dtos.OffenceRuleDetailsDto
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.Gender
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.services.AdjudicationWorkflowService
-import java.util.*
+import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.LOCATION_UUID_2
 
 @WebMvcTest(
   ReportedAdjudicationWorkflowController::class,
@@ -39,7 +39,7 @@ class ReportedAdjudicationWorkflowControllerTest : TestControllerBase() {
         prisonerNumber = "A12345",
         gender = Gender.MALE,
         incidentDetails = IncidentDetailsDto(
-          locationUuid = UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"),
+          locationUuid = LOCATION_UUID_2,
           dateTimeOfIncident = DATE_TIME_OF_INCIDENT,
           dateTimeOfDiscovery = DATE_TIME_OF_INCIDENT.plusDays(1),
           handoverDeadline = DATE_TIME_DRAFT_ADJUDICATION_HANDOVER_DEADLINE,

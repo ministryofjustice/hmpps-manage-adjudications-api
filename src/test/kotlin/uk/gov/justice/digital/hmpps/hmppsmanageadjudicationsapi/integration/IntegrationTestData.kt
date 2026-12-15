@@ -21,6 +21,7 @@ import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.ReferGo
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.ReportedAdjudicationStatus
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.WitnessCode
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.JwtAuthHelper
+import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.LOCATION_UUID_4
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.util.*
@@ -185,7 +186,7 @@ class IntegrationTestData(
       prisonerNumber = "BB2345B",
       offenderBookingId = DEFAULT_OFFENDER_BOOKING_ID,
       agencyId = "LEI",
-      locationUuid = UUID.fromString("0194ad44-1b7a-7555-9173-d1b633cbccdf"),
+      locationUuid = LOCATION_UUID_4,
       dateTimeOfIncidentISOString = "2020-12-13T08:00:00",
       dateTimeOfIncident = LocalDateTime.parse("2020-12-13T08:00:00"),
       dateTimeOfDiscovery = LocalDateTime.parse("2020-12-14T08:00:00"),
