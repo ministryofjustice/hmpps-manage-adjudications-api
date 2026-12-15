@@ -118,7 +118,6 @@ class PrisonerMergeServiceDraftTest : DraftAdjudicationTestBase() {
         dateTimeOfDiscovery = LocalDateTime.now(),
         dateTimeOfIncident = LocalDateTime.now(),
         handoverDeadline = LocalDateTime.now(),
-        locationId = 1,
         locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
       ),
     )
@@ -144,7 +143,6 @@ class PrisonerMergeServiceDraftTest : DraftAdjudicationTestBase() {
         dateTimeOfDiscovery = LocalDateTime.now(),
         dateTimeOfIncident = LocalDateTime.now(),
         handoverDeadline = LocalDateTime.now(),
-        locationId = 1,
         locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2b"),
       ),
       incidentRole = IncidentRole(associatedPrisonersNumber = "FROM", associatedPrisonersName = "", roleCode = ""),
@@ -175,7 +173,6 @@ class PrisonerMergeServiceDraftTest : DraftAdjudicationTestBase() {
         dateTimeOfDiscovery = LocalDateTime.now(),
         dateTimeOfIncident = LocalDateTime.now(),
         handoverDeadline = LocalDateTime.now(),
-        locationId = 1,
         locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2c"),
       ),
       offenceDetails = mutableListOf(

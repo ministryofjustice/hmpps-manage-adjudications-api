@@ -53,7 +53,6 @@ class DraftAdjudicationServiceTest : DraftAdjudicationTestBase() {
       gender = Gender.MALE,
       agencyId = "MDI",
       incidentDetails = incidentDetails(
-        2L,
         UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"),
         DATE_TIME_OF_INCIDENT,
       ),
@@ -67,7 +66,6 @@ class DraftAdjudicationServiceTest : DraftAdjudicationTestBase() {
           Gender.MALE,
           "MDI",
           null,
-          2L,
           DATE_TIME_OF_INCIDENT,
           DATE_TIME_OF_INCIDENT.minusDays(1),
           locationUuid = UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"),
@@ -86,7 +84,6 @@ class DraftAdjudicationServiceTest : DraftAdjudicationTestBase() {
           Gender.MALE,
           "MDI",
           null,
-          2L,
           DATE_TIME_OF_INCIDENT,
           DATE_TIME_OF_INCIDENT.plusDays(1),
           locationUuid = UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"),
@@ -101,9 +98,8 @@ class DraftAdjudicationServiceTest : DraftAdjudicationTestBase() {
         .contains(1L, "A12345", Gender.MALE)
 
       assertThat(draftAdjudication.incidentDetails)
-        .extracting("locationId", "locationUuid", "dateTimeOfIncident", "dateTimeOfDiscovery", "handoverDeadline")
+        .extracting("locationUuid", "dateTimeOfIncident", "dateTimeOfDiscovery", "handoverDeadline")
         .contains(
-          2L,
           UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"),
           DATE_TIME_OF_INCIDENT,
           DATE_TIME_OF_INCIDENT.plusDays(1),
@@ -126,7 +122,7 @@ class DraftAdjudicationServiceTest : DraftAdjudicationTestBase() {
           prisonerNumber = "A12345",
           gender = Gender.MALE,
           agencyId = "MDI",
-          incidentDetails = incidentDetails(2L, UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"), now),
+          incidentDetails = incidentDetails(UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"), now),
           incidentRole = incidentRoleWithAllValuesSet(),
           incidentStatement = IncidentStatement(
             statement = "Example statement",
@@ -171,7 +167,7 @@ class DraftAdjudicationServiceTest : DraftAdjudicationTestBase() {
           prisonerNumber = "A12345",
           gender = Gender.MALE,
           agencyId = "MDI",
-          incidentDetails = incidentDetails(2L, UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"), now),
+          incidentDetails = incidentDetails(UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"), now),
           incidentRole = incidentRoleWithAllValuesSet(),
           offenceDetails = offenceDetails,
           incidentStatement = IncidentStatement(
@@ -193,8 +189,8 @@ class DraftAdjudicationServiceTest : DraftAdjudicationTestBase() {
         .contains(1L, "A12345", "A_USER")
 
       assertThat(draftAdjudicationDto.incidentDetails)
-        .extracting("locationId", "locationUuid", "dateTimeOfIncident")
-        .contains(2L, UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"), now)
+        .extracting("locationUuid", "dateTimeOfIncident")
+        .contains(UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"), now)
 
       assertThat(draftAdjudicationDto.incidentRole)
         .extracting("roleCode", "offenceRule", "associatedPrisonersNumber", "associatedPrisonersName")
@@ -242,7 +238,7 @@ class DraftAdjudicationServiceTest : DraftAdjudicationTestBase() {
         prisonerNumber = "A12345",
         gender = Gender.MALE,
         agencyId = "MDI",
-        incidentDetails = incidentDetails(2L, UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"), now),
+        incidentDetails = incidentDetails(UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"), now),
         offenceDetails = mutableListOf(
           Offence(
             offenceCode = 1002,
@@ -260,7 +256,7 @@ class DraftAdjudicationServiceTest : DraftAdjudicationTestBase() {
       prisonerNumber = "A12345",
       gender = Gender.MALE,
       agencyId = "MDI",
-      incidentDetails = incidentDetails(2L, UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"), now),
+      incidentDetails = incidentDetails(UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"), now),
       offenceDetails = mutableListOf(
         Offence(
           offenceCode = 1002,
@@ -359,7 +355,7 @@ class DraftAdjudicationServiceTest : DraftAdjudicationTestBase() {
             prisonerNumber = "A12345",
             gender = Gender.MALE,
             agencyId = "MDI",
-            incidentDetails = incidentDetails(2L, UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"), now),
+            incidentDetails = incidentDetails(UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"), now),
             incidentRole = IncidentRole(null, "25a", null, null),
             offenceDetails = mutableListOf(
               Offence(
@@ -392,7 +388,7 @@ class DraftAdjudicationServiceTest : DraftAdjudicationTestBase() {
         prisonerNumber = "A12345",
         gender = Gender.MALE,
         agencyId = "MDI",
-        incidentDetails = incidentDetails(2L, UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"), now),
+        incidentDetails = incidentDetails(UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"), now),
         incidentRole = incidentRoleWithNoValuesSet(),
         offenceDetails = mutableListOf(
           Offence(
@@ -489,7 +485,7 @@ class DraftAdjudicationServiceTest : DraftAdjudicationTestBase() {
         prisonerNumber = "A12345",
         gender = Gender.MALE,
         agencyId = "MDI",
-        incidentDetails = incidentDetails(2L, UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"), clock),
+        incidentDetails = incidentDetails(UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"), clock),
         incidentRole = incidentRoleWithNoValuesSet(),
         isYouthOffender = true,
       )
@@ -526,7 +522,7 @@ class DraftAdjudicationServiceTest : DraftAdjudicationTestBase() {
               prisonerNumber = "A12345",
               gender = Gender.MALE,
               agencyId = "MDI",
-              incidentDetails = incidentDetails(2L, UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"), clock),
+              incidentDetails = incidentDetails(UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"), clock),
               incidentRole = incidentRoleWithNoValuesSet(),
               incidentStatement = IncidentStatement(id = 1, statement = "test"),
               isYouthOffender = true,
@@ -556,7 +552,6 @@ class DraftAdjudicationServiceTest : DraftAdjudicationTestBase() {
       assertThatThrownBy {
         draftAdjudicationService.editIncidentDetails(
           1,
-          2,
           UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"),
           DATE_TIME_OF_INCIDENT,
           DATE_TIME_OF_INCIDENT.minusDays(1),
@@ -576,7 +571,6 @@ class DraftAdjudicationServiceTest : DraftAdjudicationTestBase() {
         agencyId = "MDI",
         incidentDetails = IncidentDetails(
           id = 1,
-          locationId = 2,
           locationUuid = UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"),
           dateTimeOfIncident = DATE_TIME_OF_INCIDENT,
           dateTimeOfDiscovery = DATE_TIME_OF_INCIDENT.plusDays(1),
@@ -592,7 +586,6 @@ class DraftAdjudicationServiceTest : DraftAdjudicationTestBase() {
         draftAdjudicationEntity.copy(
           incidentDetails = IncidentDetails(
             id = 1,
-            locationId = 3L,
             locationUuid = UUID.fromString("0194ac91-0968-75b1-b304-73e905ab934d"),
             dateTimeOfIncident = editedDateTimeOfIncident,
             dateTimeOfDiscovery = editedDateTimeOfIncident,
@@ -604,7 +597,6 @@ class DraftAdjudicationServiceTest : DraftAdjudicationTestBase() {
 
       val draftAdjudication = draftAdjudicationService.editIncidentDetails(
         1,
-        3,
         UUID.fromString("0194ac91-0968-75b1-b304-73e905ab934d"),
         editedDateTimeOfIncident,
         null,
@@ -615,9 +607,8 @@ class DraftAdjudicationServiceTest : DraftAdjudicationTestBase() {
         .contains(1L, "A12345")
 
       assertThat(draftAdjudication.incidentDetails)
-        .extracting("locationId", "locationUuid", "dateTimeOfIncident", "dateTimeOfDiscovery", "handoverDeadline")
+        .extracting("locationUuid", "dateTimeOfIncident", "dateTimeOfDiscovery", "handoverDeadline")
         .contains(
-          3L,
           UUID.fromString("0194ac91-0968-75b1-b304-73e905ab934d"),
           editedDateTimeOfIncident,
           editedDateTimeOfIncident,
@@ -628,8 +619,8 @@ class DraftAdjudicationServiceTest : DraftAdjudicationTestBase() {
       verify(draftAdjudicationRepository).save(argumentCaptor.capture())
 
       assertThat(argumentCaptor.value.incidentDetails)
-        .extracting("locationId", "locationUuid", "dateTimeOfIncident", "dateTimeOfDiscovery")
-        .contains(3L, UUID.fromString("0194ac91-0968-75b1-b304-73e905ab934d"), editedDateTimeOfIncident, editedDateTimeOfIncident)
+        .extracting("locationUuid", "dateTimeOfIncident", "dateTimeOfDiscovery")
+        .contains(UUID.fromString("0194ac91-0968-75b1-b304-73e905ab934d"), editedDateTimeOfIncident, editedDateTimeOfIncident)
     }
 
     @Test
@@ -643,7 +634,6 @@ class DraftAdjudicationServiceTest : DraftAdjudicationTestBase() {
         agencyId = "MDI",
         incidentDetails = IncidentDetails(
           id = 1,
-          locationId = 2,
           locationUuid = UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"),
           dateTimeOfIncident = DATE_TIME_OF_INCIDENT,
           dateTimeOfDiscovery = DATE_TIME_OF_INCIDENT.plusDays(1),
@@ -659,7 +649,6 @@ class DraftAdjudicationServiceTest : DraftAdjudicationTestBase() {
         draftAdjudicationEntity.copy(
           incidentDetails = IncidentDetails(
             id = 1,
-            locationId = 3L,
             locationUuid = UUID.fromString("0194ac91-0968-75b1-b304-73e905ab934d"),
             dateTimeOfIncident = editedDateTimeOfIncident,
             dateTimeOfDiscovery = editedDateTimeOfIncident.plusDays(1),
@@ -671,7 +660,6 @@ class DraftAdjudicationServiceTest : DraftAdjudicationTestBase() {
 
       val draftAdjudication = draftAdjudicationService.editIncidentDetails(
         1,
-        3,
         UUID.fromString("0194ac91-0968-75b1-b304-73e905ab934d"),
         editedDateTimeOfIncident,
         editedDateTimeOfIncident.plusDays(1),
@@ -682,9 +670,8 @@ class DraftAdjudicationServiceTest : DraftAdjudicationTestBase() {
         .contains(1L, "A12345")
 
       assertThat(draftAdjudication.incidentDetails)
-        .extracting("locationId", "locationUuid", "dateTimeOfIncident", "dateTimeOfDiscovery", "handoverDeadline")
+        .extracting("locationUuid", "dateTimeOfIncident", "dateTimeOfDiscovery", "handoverDeadline")
         .contains(
-          3L,
           UUID.fromString("0194ac91-0968-75b1-b304-73e905ab934d"),
           editedDateTimeOfIncident,
           editedDateTimeOfIncident.plusDays(1),
@@ -695,8 +682,8 @@ class DraftAdjudicationServiceTest : DraftAdjudicationTestBase() {
       verify(draftAdjudicationRepository).save(argumentCaptor.capture())
 
       assertThat(argumentCaptor.value.incidentDetails)
-        .extracting("locationId", "locationUuid", "dateTimeOfIncident", "dateTimeOfDiscovery")
-        .contains(3L, UUID.fromString("0194ac91-0968-75b1-b304-73e905ab934d"), editedDateTimeOfIncident, editedDateTimeOfIncident.plusDays(1))
+        .extracting("locationUuid", "dateTimeOfIncident", "dateTimeOfDiscovery")
+        .contains(UUID.fromString("0194ac91-0968-75b1-b304-73e905ab934d"), editedDateTimeOfIncident, editedDateTimeOfIncident.plusDays(1))
     }
 
     @Test
@@ -719,7 +706,7 @@ class DraftAdjudicationServiceTest : DraftAdjudicationTestBase() {
             prisonerNumber = "A12345",
             gender = Gender.MALE,
             agencyId = "MDI",
-            incidentDetails = incidentDetails(2L, UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"), clock),
+            incidentDetails = incidentDetails(UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"), clock),
             incidentRole = incidentRoleWithNoValuesSet(),
             isYouthOffender = true,
           ),
@@ -741,7 +728,7 @@ class DraftAdjudicationServiceTest : DraftAdjudicationTestBase() {
           prisonerNumber = "A12345",
           gender = Gender.MALE,
           agencyId = "MDI",
-          incidentDetails = incidentDetails(2L, UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"), clock),
+          incidentDetails = incidentDetails(UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"), clock),
           incidentRole = incidentRoleWithNoValuesSet(),
           incidentStatement = IncidentStatement(statement = "old statement"),
           isYouthOffender = true,
@@ -794,7 +781,6 @@ class DraftAdjudicationServiceTest : DraftAdjudicationTestBase() {
               agencyId = "MDI",
               incidentDetails = IncidentDetails(
                 id = 2,
-                locationId = 2,
                 locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
                 dateTimeOfIncident = LocalDateTime.now(clock).plusMonths(2),
                 dateTimeOfDiscovery = LocalDateTime.now(clock).plusMonths(2).plusDays(1),
@@ -817,7 +803,7 @@ class DraftAdjudicationServiceTest : DraftAdjudicationTestBase() {
               prisonerNumber = "A12346",
               gender = Gender.MALE,
               agencyId = "MDI",
-              incidentDetails = incidentDetails(3L, UUID.fromString("0194ac91-0968-75b1-b304-73e905ab934d"), clock),
+              incidentDetails = incidentDetails(UUID.fromString("0194ac91-0968-75b1-b304-73e905ab934d"), clock),
               incidentRole = incidentRoleWithNoValuesSet(),
               isYouthOffender = false,
             ),
@@ -866,7 +852,7 @@ class DraftAdjudicationServiceTest : DraftAdjudicationTestBase() {
         prisonerNumber = "A12345",
         gender = Gender.MALE,
         agencyId = "MDI",
-        incidentDetails = incidentDetails(2L, UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"), now),
+        incidentDetails = incidentDetails(UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"), now),
         incidentRole = incidentRoleWithAllValuesSet(),
         incidentStatement = IncidentStatement(
           statement = "Example statement",
@@ -911,7 +897,7 @@ class DraftAdjudicationServiceTest : DraftAdjudicationTestBase() {
         prisonerNumber = "A12345",
         gender = Gender.MALE,
         agencyId = "MDI",
-        incidentDetails = incidentDetails(2L, UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"), now),
+        incidentDetails = incidentDetails(UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"), now),
         incidentRole = incidentRoleWithAllValuesSet(),
         incidentStatement = IncidentStatement(
           statement = "Example statement",
@@ -948,7 +934,7 @@ class DraftAdjudicationServiceTest : DraftAdjudicationTestBase() {
           prisonerNumber = "A12345",
           gender = Gender.MALE,
           agencyId = "MDI",
-          incidentDetails = incidentDetails(2L, UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"), now),
+          incidentDetails = incidentDetails(UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"), now),
           incidentRole = incidentRoleWithAllValuesSet(),
           incidentStatement = IncidentStatement(
             statement = "Example statement",
@@ -998,7 +984,7 @@ class DraftAdjudicationServiceTest : DraftAdjudicationTestBase() {
         prisonerNumber = "A12345",
         gender = Gender.MALE,
         agencyId = "MDI",
-        incidentDetails = incidentDetails(2L, UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"), now),
+        incidentDetails = incidentDetails(UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"), now),
         incidentRole = incidentRoleWithAllValuesSet(),
         incidentStatement = IncidentStatement(
           statement = "Example statement",
@@ -1032,16 +1018,14 @@ class DraftAdjudicationServiceTest : DraftAdjudicationTestBase() {
 
     val pageable = Pageable.ofSize(20).withPage(0)
 
-    fun incidentDetails(locationId: Long? = null, locationUuid: UUID, clock: Clock) = IncidentDetails(
-      locationId = locationId,
+    fun incidentDetails(locationUuid: UUID, clock: Clock) = IncidentDetails(
       locationUuid = locationUuid,
       dateTimeOfIncident = LocalDateTime.now(clock),
       dateTimeOfDiscovery = LocalDateTime.now(clock).plusDays(1),
       handoverDeadline = DATE_TIME_DRAFT_ADJUDICATION_HANDOVER_DEADLINE,
     )
 
-    fun incidentDetails(locationId: Long? = null, locationUuid: UUID, now: LocalDateTime) = IncidentDetails(
-      locationId = locationId,
+    fun incidentDetails(locationUuid: UUID, now: LocalDateTime) = IncidentDetails(
       locationUuid = locationUuid,
       dateTimeOfIncident = now,
       dateTimeOfDiscovery = now.plusDays(1),
@@ -1079,7 +1063,7 @@ class DraftAdjudicationServiceTest : DraftAdjudicationTestBase() {
         prisonerNumber = "A12345",
         gender = Gender.MALE,
         agencyId = "MDI",
-        incidentDetails = incidentDetails(2L, UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"), now),
+        incidentDetails = incidentDetails(UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"), now),
         incidentRole = incidentRoleWithAllValuesSet(),
         offenceDetails = mutableListOf(
           Offence(
@@ -1109,8 +1093,8 @@ class DraftAdjudicationServiceTest : DraftAdjudicationTestBase() {
       .contains(1L, "A12345", "A_USER")
 
     assertThat(draftAdjudicationDto.incidentDetails)
-      .extracting("locationId", "locationUuid", "dateTimeOfIncident")
-      .contains(2L, UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"), now)
+      .extracting("locationUuid", "dateTimeOfIncident")
+      .contains(UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"), now)
 
     assertThat(draftAdjudicationDto.incidentRole)
       .extracting("roleCode", "offenceRule", "associatedPrisonersNumber", "associatedPrisonersName")
@@ -1165,7 +1149,6 @@ class DraftAdjudicationServiceTest : DraftAdjudicationTestBase() {
     assertThatThrownBy {
       draftAdjudicationService.editIncidentDetails(
         1,
-        2,
         UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"),
         DATE_TIME_OF_INCIDENT,
         DATE_TIME_OF_INCIDENT.plusDays(1),

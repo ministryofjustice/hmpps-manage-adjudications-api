@@ -34,7 +34,6 @@ class DraftOffenceServiceTest : DraftAdjudicationTestBase() {
     gender = Gender.MALE,
     agencyId = "MDI",
     incidentDetails = DraftAdjudicationServiceTest.incidentDetails(
-      2L,
       locationUuid = UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"),
       clock,
     ),
@@ -128,7 +127,6 @@ class DraftOffenceServiceTest : DraftAdjudicationTestBase() {
       gender = Gender.MALE,
       agencyId = "MDI",
       incidentDetails = IncidentDetails(
-        locationId = 1,
         locationUuid = UUID.fromString("0194ac91-b762-7baf-a52e-725d34f05a78"),
         dateTimeOfIncident = LocalDateTime.now(clock),
         dateTimeOfDiscovery = LocalDateTime.now(clock).plusDays(1),
@@ -183,7 +181,6 @@ class DraftOffenceServiceTest : DraftAdjudicationTestBase() {
       gender = Gender.MALE,
       agencyId = "MDI",
       incidentDetails = IncidentDetails(
-        locationId = 1,
         locationUuid = UUID.fromString("0194ac91-b762-7baf-a52e-725d34f05a78"),
         dateTimeOfIncident = LocalDateTime.now(clock),
         dateTimeOfDiscovery = LocalDateTime.now(clock).plusDays(1),

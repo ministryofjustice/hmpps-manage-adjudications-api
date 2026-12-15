@@ -28,7 +28,6 @@ class HearingsIntTest : SqsIntegrationTestBase() {
       .headers(setHeaders(username = "ITAG_ALO", roles = listOf("ROLE_ADJUDICATIONS_REVIEWER")))
       .bodyValue(
         mapOf(
-          "locationId" to 1,
           "locationUuid" to UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
           "dateTimeOfHearing" to dateTimeOfHearing,
           "oicHearingType" to OicHearingType.GOV.name,
@@ -39,8 +38,8 @@ class HearingsIntTest : SqsIntegrationTestBase() {
       .expectBody()
       .jsonPath("$.reportedAdjudication.status")
       .isEqualTo(ReportedAdjudicationStatus.SCHEDULED.name)
-      .jsonPath("$.reportedAdjudication.hearings[0].locationId")
-      .isEqualTo(1)
+      .jsonPath("$.reportedAdjudication.hearings[0].locationUuid")
+      .isEqualTo("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a")
       .jsonPath("$.reportedAdjudication.hearings[0].dateTimeOfHearing")
       .isEqualTo("2010-10-12T10:00:00")
       .jsonPath("$.reportedAdjudication.hearings[0].id").isNotEmpty
@@ -58,7 +57,6 @@ class HearingsIntTest : SqsIntegrationTestBase() {
       .headers(setHeaders(username = "ITAG_ALO", roles = listOf("ROLE_ADJUDICATIONS_REVIEWER")))
       .bodyValue(
         mapOf(
-          "locationId" to 1,
           "locationUuid" to UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
           "dateTimeOfHearing" to dateTimeOfHearing,
           "oicHearingType" to OicHearingType.GOV_YOI.name,
@@ -79,7 +77,6 @@ class HearingsIntTest : SqsIntegrationTestBase() {
       .headers(setHeaders(username = "ITAG_ALO", roles = listOf("ROLE_ADJUDICATIONS_REVIEWER")))
       .bodyValue(
         mapOf(
-          "locationId" to 3,
           "locationUuid" to UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
           "dateTimeOfHearing" to dateTimeOfHearing.plusDays(1),
           "oicHearingType" to OicHearingType.GOV_ADULT.name,
@@ -90,8 +87,8 @@ class HearingsIntTest : SqsIntegrationTestBase() {
       .expectBody()
       .jsonPath("$.reportedAdjudication.status")
       .isEqualTo(ReportedAdjudicationStatus.SCHEDULED.name)
-      .jsonPath("$.reportedAdjudication.hearings[0].locationId")
-      .isEqualTo(3)
+      .jsonPath("$.reportedAdjudication.hearings[0].locationUuid")
+      .isEqualTo("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a")
       .jsonPath("$.reportedAdjudication.hearings[0].dateTimeOfHearing")
       .isEqualTo("2010-10-26T10:00:00")
       .jsonPath("$.reportedAdjudication.hearings[0].id").isNotEmpty
@@ -109,7 +106,7 @@ class HearingsIntTest : SqsIntegrationTestBase() {
       .headers(setHeaders(username = "ITAG_ALO", roles = listOf("ROLE_ADJUDICATIONS_REVIEWER")))
       .bodyValue(
         mapOf(
-          "locationId" to 3,
+          "locationUuid" to UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
           "dateTimeOfHearing" to dateTimeOfHearing.plusDays(1),
           "oicHearingType" to OicHearingType.GOV_YOI.name,
         ),
@@ -178,7 +175,6 @@ class HearingsIntTest : SqsIntegrationTestBase() {
       .jsonPath("$.size()").isEqualTo(1)
       .jsonPath("$.[0].prisonerNumber").isEqualTo("AE99999")
       .jsonPath("$.[0].hearing.dateTimeOfHearing").isEqualTo("2010-11-19T10:00:00")
-      .jsonPath("$.[0].hearing.locationId").isEqualTo(testData.locationId)
       .jsonPath("$.[0].hearing.locationUuid").isEqualTo("0194ad42-6616-72e9-96e5-e4fe9356e32b")
   }
 }

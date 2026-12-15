@@ -87,7 +87,6 @@ class TransfersIntTest : SqsIntegrationTestBase() {
           .headers(setHeaders(activeCaseload = "BLI", roles = listOf("ROLE_ADJUDICATIONS_REVIEWER")))
           .bodyValue(
             mapOf(
-              "locationId" to 1,
               "locationUuid" to UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
               "dateTimeOfHearing" to dateTimeOfHearing,
               "oicHearingType" to OicHearingType.GOV.name,
@@ -348,7 +347,7 @@ class TransfersIntTest : SqsIntegrationTestBase() {
         .headers(setHeaders(activeCaseload = "LPI", username = "ITAG_ALO"))
         .bodyValue(
           mapOf(
-            "locationId" to 1000,
+            "locationUuid" to UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
             "dateTimeOfHearing" to LocalDateTime.now(),
             "oicHearingType" to OicHearingType.GOV_ADULT,
           ),

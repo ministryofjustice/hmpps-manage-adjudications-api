@@ -263,7 +263,6 @@ class SubjectAccessRequestMigrationIntTest :
         "offenderBookingId" to testData.offenderBookingId,
         "gender" to testData.gender.name,
         "agencyId" to testData.agencyId,
-        "locationId" to testData.locationId,
         "locationUuid" to testData.locationUuid,
         "dateTimeOfIncident" to testData.dateTimeOfIncident,
         "dateTimeOfDiscovery" to testData.dateTimeOfDiscovery,
@@ -440,7 +439,6 @@ class SubjectAccessRequestMigrationIntTest :
       .headers(headers)
       .bodyValue(
         mapOf(
-          "locationId" to testData.locationId,
           "locationUuid" to testData.locationUuid,
           "dateTimeOfHearing" to testData.dateTimeOfHearing,
           "oicHearingType" to "GOV_ADULT",

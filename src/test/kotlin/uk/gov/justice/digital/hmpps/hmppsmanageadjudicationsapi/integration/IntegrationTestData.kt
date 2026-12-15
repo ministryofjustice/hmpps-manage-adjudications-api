@@ -90,7 +90,6 @@ class IntegrationTestData(
 
     const val UPDATED_DATE_TIME_OF_INCIDENT_TEXT = "2010-11-13T10:00:00" // 13 is saturday
     const val UPDATED_HANDOVER_DEADLINE_ISO_STRING = "2010-11-15T10:00:00"
-    const val UPDATED_LOCATION_ID = 721899L
     const val UPDATED_LOCATION_UUID = "0194ad42-6616-72e9-96e5-e4fe9356e32b"
     const val UPDATED_INCIDENT_ROLE_CODE = "25b" // seems to be 25a now.
     const val UPDATED_INCIDENT_ROLE_PARAGRAPH_NUMBER = "25(b)"
@@ -112,7 +111,6 @@ class IntegrationTestData(
       prisonerNumber = prisonerNumber,
       offenderBookingId = offenderBookingId,
       agencyId = agencyId,
-      locationId = UPDATED_LOCATION_ID,
       locationUuid = UUID.fromString(UPDATED_LOCATION_UUID),
       dateTimeOfIncidentISOString = DEFAULT_DATE_TIME_OF_INCIDENT_TEXT,
       dateTimeOfIncident = dateTimeOfIncident.plusDays(plusDays),
@@ -141,7 +139,6 @@ class IntegrationTestData(
       prisonerNumber = prisonerNumber,
       offenderBookingId = offenderBookingId,
       agencyId = DEFAULT_AGENCY_ID,
-      locationId = UPDATED_LOCATION_ID,
       locationUuid = UUID.fromString(UPDATED_LOCATION_UUID),
       dateTimeOfIncidentISOString = DEFAULT_DATE_TIME_OF_INCIDENT_TEXT,
       dateTimeOfIncident = DEFAULT_DATE_TIME_OF_INCIDENT,
@@ -167,7 +164,6 @@ class IntegrationTestData(
       prisonerNumber = DEFAULT_PRISONER_NUMBER,
       offenderBookingId = DEFAULT_OFFENDER_BOOKING_ID,
       agencyId = DEFAULT_AGENCY_ID,
-      locationId = UPDATED_LOCATION_ID,
       locationUuid = UUID.fromString(UPDATED_LOCATION_UUID),
       dateTimeOfIncidentISOString = UPDATED_DATE_TIME_OF_INCIDENT_TEXT,
       dateTimeOfIncident = UPDATED_DATE_TIME_OF_INCIDENT,
@@ -189,7 +185,6 @@ class IntegrationTestData(
       prisonerNumber = "BB2345B",
       offenderBookingId = DEFAULT_OFFENDER_BOOKING_ID,
       agencyId = "LEI",
-      locationId = 11L,
       locationUuid = UUID.fromString("0194ad44-1b7a-7555-9173-d1b633cbccdf"),
       dateTimeOfIncidentISOString = "2020-12-13T08:00:00",
       dateTimeOfIncident = LocalDateTime.parse("2020-12-13T08:00:00"),
@@ -232,7 +227,6 @@ class IntegrationTestData(
         "offenderBookingId" to testDataSet.offenderBookingId,
         "gender" to testDataSet.gender.name,
         "agencyId" to testDataSet.agencyId,
-        "locationId" to testDataSet.locationId,
         "locationUuid" to testDataSet.locationUuid,
         "dateTimeOfIncident" to testDataSet.dateTimeOfIncident,
         "dateTimeOfDiscovery" to testDataSet.dateTimeOfDiscovery,
@@ -403,7 +397,6 @@ class IntegrationTestData(
       .headers(headers)
       .bodyValue(
         mapOf(
-          "locationId" to testDataSet.locationId,
           "locationUuid" to testDataSet.locationUuid,
           "dateTimeOfIncident" to testDataSet.dateTimeOfIncidentISOString,
           "incidentRole" to IncidentRoleRequest("25b"),
@@ -530,7 +523,6 @@ class IntegrationTestData(
     .headers(setHeaders(username = "ITAG_ALO", activeCaseload = testDataSet.agencyId))
     .bodyValue(
       mapOf(
-        "locationId" to testDataSet.locationId,
         "locationUuid" to testDataSet.locationUuid,
         "dateTimeOfHearing" to (dateTimeOfHearing ?: testDataSet.dateTimeOfHearing!!),
         "oicHearingType" to oicHearingType!!.name,

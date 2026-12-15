@@ -1272,7 +1272,6 @@ class OutcomeServiceTest : ReportedAdjudicationTestBase() {
           chargeNumber = "1",
           agencyId = "",
           oicHearingType = OicHearingType.GOV,
-          locationId = 1L,
           locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
         ),
       )

@@ -418,7 +418,6 @@ class HearingOutcomeServiceTest : ReportedAdjudicationTestBase() {
               oicHearingType = OicHearingType.GOV,
               agencyId = "1",
               chargeNumber = "2",
-              locationId = 1,
               locationUuid = UUID.fromString("0194ac91-b762-7baf-a52e-725d34f05a78"),
               oicHearingId = 1,
             ).also { h ->
@@ -435,7 +434,6 @@ class HearingOutcomeServiceTest : ReportedAdjudicationTestBase() {
               oicHearingType = OicHearingType.GOV,
               agencyId = "1",
               chargeNumber = "2",
-              locationId = 1,
               locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
               oicHearingId = 1,
             ).also { h ->
@@ -467,7 +465,6 @@ class HearingOutcomeServiceTest : ReportedAdjudicationTestBase() {
               oicHearingType = OicHearingType.GOV,
               agencyId = "1",
               chargeNumber = "2",
-              locationId = 1,
               locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2b"),
               oicHearingId = 1,
             ).also { h ->
@@ -501,7 +498,6 @@ class HearingOutcomeServiceTest : ReportedAdjudicationTestBase() {
             chargeNumber = "1",
             agencyId = "",
             oicHearingType = OicHearingType.GOV,
-            locationId = 1L,
             locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2c"),
           ),
         )

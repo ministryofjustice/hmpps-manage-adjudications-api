@@ -87,7 +87,6 @@ class HearingOutcomeIntTest : SqsIntegrationTestBase() {
         .headers(setHeaders(username = "ITAG_ALO", roles = listOf("ROLE_ADJUDICATIONS_REVIEWER")))
         .bodyValue(
           mapOf(
-            "locationId" to 1,
             "locationUuid" to UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
             "dateTimeOfHearing" to LocalDateTime.now(),
             "oicHearingType" to OicHearingType.GOV.name,
@@ -148,7 +147,6 @@ class HearingOutcomeIntTest : SqsIntegrationTestBase() {
         .headers(setHeaders(username = "ITAG_ALO", roles = listOf("ROLE_ADJUDICATIONS_REVIEWER")))
         .bodyValue(
           mapOf(
-            "locationId" to 1,
             "locationUuid" to UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
             "dateTimeOfHearing" to LocalDateTime.now().plusDays(3),
             "oicHearingType" to OicHearingType.GOV.name,

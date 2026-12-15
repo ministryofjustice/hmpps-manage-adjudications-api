@@ -13,7 +13,6 @@ import java.time.Duration
 @Configuration
 class WebClientConfig(
   @Value("\${hmpps.auth.url}") val authBaseUri: String,
-  @Value("\${prison.nomis.location.api.endpoint.url}") val prisonNomisBaseUri: String,
   @Value("\${prison.location.api.endpoint.url}") val prisonLocationDetailBaseUri: String,
   @Value("\${prison.prisoner-search.api.endpoint.url}") val prisonerSearchBaseUri: String,
   @Value("\${prison.timeout:30s}") private val apiTimeout: Duration,

@@ -33,7 +33,6 @@ class EntityBuilder {
     offenderBookingId = offenderBookingId,
     gender = Gender.MALE,
     originatingAgencyId = agencyId,
-    locationId = 2,
     locationUuid = UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"),
     dateTimeOfIncident = dateTime,
     dateTimeOfDiscovery = dateTime.plusDays(1),
@@ -97,7 +96,6 @@ class EntityBuilder {
     hearingId: Long? = 1L,
   ) = Hearing(
     id = hearingId,
-    locationId = 1L,
     locationUuid = UUID.fromString("0194ac91-6646-7bdb-b8f8-584844283a3a"),
     dateTimeOfHearing = dateTime.plusWeeks(1),
     agencyId = agencyId,

@@ -39,7 +39,6 @@ class ReportedAdjudicationWorkflowControllerTest : TestControllerBase() {
         prisonerNumber = "A12345",
         gender = Gender.MALE,
         incidentDetails = IncidentDetailsDto(
-          locationId = 2,
           locationUuid = UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"),
           dateTimeOfIncident = DATE_TIME_OF_INCIDENT,
           dateTimeOfDiscovery = DATE_TIME_OF_INCIDENT.plusDays(1),

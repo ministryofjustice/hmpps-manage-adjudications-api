@@ -103,7 +103,6 @@ class AdjudicationWorkflowService(
       agencyId = reportedAdjudication.originatingAgencyId,
       overrideAgencyId = reportedAdjudication.overrideAgencyId,
       incidentDetails = IncidentDetails(
-        locationId = reportedAdjudication.locationId,
         locationUuid = reportedAdjudication.locationUuid,
         dateTimeOfIncident = reportedAdjudication.dateTimeOfIncident,
         dateTimeOfDiscovery = reportedAdjudication.dateTimeOfDiscovery,
@@ -167,7 +166,6 @@ class AdjudicationWorkflowService(
         gender = draftAdjudication.gender,
         originatingAgencyId = draftAdjudication.agencyId,
         overrideAgencyId = draftAdjudication.overrideAgencyId,
-        locationId = draftAdjudication.incidentDetails.locationId,
         locationUuid = draftAdjudication.incidentDetails.locationUuid,
         dateTimeOfIncident = draftAdjudication.incidentDetails.dateTimeOfIncident,
         dateTimeOfDiscovery = draftAdjudication.incidentDetails.dateTimeOfDiscovery,
@@ -208,7 +206,6 @@ class AdjudicationWorkflowService(
       it.gender = draftAdjudication.gender
       it.originatingAgencyId = draftAdjudication.agencyId
       it.overrideAgencyId = draftAdjudication.overrideAgencyId
-      it.locationId = draftAdjudication.incidentDetails.locationId
       it.locationUuid = draftAdjudication.incidentDetails.locationUuid
       it.dateTimeOfIncident = draftAdjudication.incidentDetails.dateTimeOfIncident
       it.dateTimeOfDiscovery = draftAdjudication.incidentDetails.dateTimeOfDiscovery

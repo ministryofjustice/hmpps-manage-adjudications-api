@@ -34,7 +34,6 @@ class DraftAdjudicationIntTest : SqsIntegrationTestBase() {
         mapOf(
           "prisonerNumber" to "A12345",
           "agencyId" to "MDI",
-          "locationId" to 1,
           "locationUuid" to UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
           "dateTimeOfIncident" to DATE_TIME_OF_INCIDENT,
           "dateTimeOfDiscovery" to DATE_TIME_OF_INCIDENT.plusDays(1),
@@ -51,7 +50,6 @@ class DraftAdjudicationIntTest : SqsIntegrationTestBase() {
       .jsonPath("$.draftAdjudication.incidentDetails.dateTimeOfIncident").isEqualTo("2010-10-12T10:00:00")
       .jsonPath("$.draftAdjudication.incidentDetails.dateTimeOfDiscovery").isEqualTo("2010-10-13T10:00:00")
       .jsonPath("$.draftAdjudication.incidentDetails.handoverDeadline").isEqualTo("2010-10-15T10:00:00")
-      .jsonPath("$.draftAdjudication.incidentDetails.locationId").isEqualTo(1)
       .jsonPath("$.draftAdjudication.incidentDetails.locationUuid").isEqualTo(UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"))
   }
 
@@ -64,7 +62,6 @@ class DraftAdjudicationIntTest : SqsIntegrationTestBase() {
         mapOf(
           "prisonerNumber" to "A12345",
           "agencyId" to "MDI",
-          "locationId" to 1,
           "locationUuid" to UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
           "dateTimeOfIncident" to DATE_TIME_OF_INCIDENT,
           "dateTimeOfDiscovery" to DATE_TIME_OF_INCIDENT.plusDays(1),
@@ -243,7 +240,6 @@ class DraftAdjudicationIntTest : SqsIntegrationTestBase() {
       .isEqualTo(testAdjudication.dateTimeOfIncidentISOString)
       .jsonPath("$.draftAdjudication.incidentDetails.handoverDeadline")
       .isEqualTo(testAdjudication.handoverDeadlineISOString)
-      .jsonPath("$.draftAdjudication.incidentDetails.locationId").isEqualTo(testAdjudication.locationId)
       .jsonPath("$.draftAdjudication.incidentDetails.locationUuid").isEqualTo(testAdjudication.locationUuid)
       .jsonPath("$.draftAdjudication.incidentStatement.statement").isEqualTo("test")
   }
@@ -292,7 +288,6 @@ class DraftAdjudicationIntTest : SqsIntegrationTestBase() {
       .headers(setHeaders(activeCaseload = testAdjudication.agencyId))
       .bodyValue(
         mapOf(
-          "locationId" to 3,
           "locationUuid" to UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
           "dateTimeOfIncident" to DATE_TIME_OF_INCIDENT.plusMonths(1),
           "dateTimeOfDiscovery" to DATE_TIME_OF_INCIDENT.plusMonths(1).plusDays(1),
@@ -306,7 +301,6 @@ class DraftAdjudicationIntTest : SqsIntegrationTestBase() {
       .jsonPath("$.draftAdjudication.incidentDetails.dateTimeOfIncident").isEqualTo("2010-11-12T10:00:00")
       .jsonPath("$.draftAdjudication.incidentDetails.dateTimeOfDiscovery").isEqualTo("2010-11-13T10:00:00")
       .jsonPath("$.draftAdjudication.incidentDetails.handoverDeadline").isEqualTo("2010-11-15T10:00:00")
-      .jsonPath("$.draftAdjudication.incidentDetails.locationId").isEqualTo(3)
       .jsonPath("$.draftAdjudication.incidentDetails.locationUuid").isEqualTo(UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"))
   }
 

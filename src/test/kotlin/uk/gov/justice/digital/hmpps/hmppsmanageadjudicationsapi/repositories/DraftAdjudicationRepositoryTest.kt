@@ -52,9 +52,9 @@ class DraftAdjudicationRepositoryTest {
       .contains(draft.id, draft.prisonerNumber, draft.agencyId, "ITAG_USER", Gender.MALE)
 
     assertThat(draft.incidentDetails)
-      .extracting("locationId", "dateTimeOfIncident", "handoverDeadline")
+      .extracting("locationUuid", "dateTimeOfIncident", "handoverDeadline")
       .contains(
-        draft.incidentDetails.locationId,
+        draft.incidentDetails.locationUuid,
         draft.incidentDetails.dateTimeOfIncident,
         draft.incidentDetails.handoverDeadline,
       )
@@ -78,9 +78,9 @@ class DraftAdjudicationRepositoryTest {
       .contains(savedEntity.id, draft.prisonerNumber, draft.agencyId, "ITAG_USER")
 
     assertThat(savedEntity.incidentDetails)
-      .extracting("locationId", "dateTimeOfIncident", "dateTimeOfDiscovery", "handoverDeadline")
+      .extracting("locationUuid", "dateTimeOfIncident", "dateTimeOfDiscovery", "handoverDeadline")
       .contains(
-        draft.incidentDetails.locationId,
+        draft.incidentDetails.locationUuid,
         draft.incidentDetails.dateTimeOfIncident,
         draft.incidentDetails.dateTimeOfIncident.plusDays(1),
         draft.incidentDetails.handoverDeadline,
@@ -207,7 +207,6 @@ class DraftAdjudicationRepositoryTest {
         gender = Gender.MALE,
         agencyId = "MDI",
         incidentDetails = IncidentDetails(
-          locationId = 2,
           locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2f"),
           dateTimeOfIncident = dateTimeOfIncident,
           dateTimeOfDiscovery = dateTimeOfIncident.plusDays(1),
@@ -227,7 +226,6 @@ class DraftAdjudicationRepositoryTest {
         gender = Gender.MALE,
         agencyId = "LEI",
         incidentDetails = IncidentDetails(
-          locationId = 2,
           locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2f"),
           dateTimeOfIncident = dateTimeOfIncident,
           dateTimeOfDiscovery = dateTimeOfIncident,
@@ -249,7 +247,6 @@ class DraftAdjudicationRepositoryTest {
         reportByUserId = "A_SMITH",
         agencyId = "MDI",
         incidentDetails = IncidentDetails(
-          locationId = 3,
           locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
           dateTimeOfIncident = dateTimeOfIncident,
           dateTimeOfDiscovery = dateTimeOfIncident.plusDays(1),
@@ -352,7 +349,6 @@ class DraftAdjudicationRepositoryTest {
     gender = Gender.MALE,
     agencyId = "MDI",
     incidentDetails = IncidentDetails(
-      locationId = 2,
       locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
       dateTimeOfIncident = DEFAULT_DATE_TIME,
       dateTimeOfDiscovery = DEFAULT_DATE_TIME,
@@ -372,7 +368,6 @@ class DraftAdjudicationRepositoryTest {
     gender = Gender.MALE,
     agencyId = "MDI",
     incidentDetails = IncidentDetails(
-      locationId = 2,
       locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
       dateTimeOfIncident = DEFAULT_DATE_TIME,
       dateTimeOfDiscovery = DEFAULT_DATE_TIME.plusDays(1),

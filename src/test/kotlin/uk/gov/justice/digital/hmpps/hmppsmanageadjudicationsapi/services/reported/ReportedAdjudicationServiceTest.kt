@@ -170,7 +170,6 @@ class ReportedAdjudicationServiceTest : ReportedAdjudicationTestBase() {
         val newFirstHearing = Hearing(
           dateTimeOfHearing = LocalDateTime.now().plusDays(1),
           oicHearingType = OicHearingType.GOV_ADULT,
-          locationId = 1,
           locationUuid = UUID.fromString("0194ac91-b762-7baf-a52e-725d34f05a78"),
           agencyId = "MDI",
           oicHearingId = 1,
@@ -180,7 +179,6 @@ class ReportedAdjudicationServiceTest : ReportedAdjudicationTestBase() {
         val thirdHearing = Hearing(
           dateTimeOfHearing = LocalDateTime.now().plusWeeks(3),
           oicHearingType = OicHearingType.INAD_YOI,
-          locationId = 1,
           locationUuid = UUID.fromString("0194ac91-b762-7baf-a52e-725d34f05a78"),
           agencyId = "MDI",
           oicHearingId = 1,
@@ -217,8 +215,8 @@ class ReportedAdjudicationServiceTest : ReportedAdjudicationTestBase() {
         .contains("1235", "A12345", "A_SMITH", REPORTED_DATE_TIME, isYouthOffender)
 
       assertThat(reportedAdjudicationDto.incidentDetails)
-        .extracting("locationId", "dateTimeOfIncident", "handoverDeadline")
-        .contains(2L, DATE_TIME_OF_INCIDENT, DATE_TIME_REPORTED_ADJUDICATION_EXPIRES)
+        .extracting("locationUuid", "dateTimeOfIncident", "handoverDeadline")
+        .contains(UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"), DATE_TIME_OF_INCIDENT, DATE_TIME_REPORTED_ADJUDICATION_EXPIRES)
 
       assertThat(reportedAdjudicationDto.incidentRole)
         .extracting("roleCode", "offenceRule", "associatedPrisonersNumber")
@@ -600,7 +598,6 @@ class ReportedAdjudicationServiceTest : ReportedAdjudicationTestBase() {
       )
       it.hearings.add(
         Hearing(
-          locationId = 1,
           locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
           agencyId = "",
           chargeNumber = "1",
@@ -658,7 +655,6 @@ class ReportedAdjudicationServiceTest : ReportedAdjudicationTestBase() {
 
       it.hearings.add(
         Hearing(
-          locationId = 1,
           locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
           agencyId = "",
           chargeNumber = "1",
@@ -736,7 +732,6 @@ class ReportedAdjudicationServiceTest : ReportedAdjudicationTestBase() {
 
       it.hearings.add(
         Hearing(
-          locationId = 1,
           locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2b"),
           agencyId = "",
           chargeNumber = "1",
@@ -748,7 +743,6 @@ class ReportedAdjudicationServiceTest : ReportedAdjudicationTestBase() {
       )
       it.hearings.add(
         Hearing(
-          locationId = 1,
           locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2c"),
           agencyId = "",
           chargeNumber = "1",
@@ -765,7 +759,6 @@ class ReportedAdjudicationServiceTest : ReportedAdjudicationTestBase() {
 
       it.hearings.add(
         Hearing(
-          locationId = 1,
           locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2d"),
           agencyId = "",
           chargeNumber = "1",
@@ -801,7 +794,6 @@ class ReportedAdjudicationServiceTest : ReportedAdjudicationTestBase() {
 
       it.hearings.add(
         Hearing(
-          locationId = 1,
           locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2e"),
           agencyId = "",
           chargeNumber = "1",
@@ -830,7 +822,6 @@ class ReportedAdjudicationServiceTest : ReportedAdjudicationTestBase() {
         Hearing(
           oicHearingId = 1,
           dateTimeOfHearing = LocalDateTime.now(),
-          locationId = 1,
           locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2f"),
           agencyId = "",
           chargeNumber = "1",
@@ -882,7 +873,6 @@ class ReportedAdjudicationServiceTest : ReportedAdjudicationTestBase() {
         Hearing(
           oicHearingId = 1,
           dateTimeOfHearing = LocalDateTime.now().plusDays(5),
-          locationId = 1,
           locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
           agencyId = "",
           chargeNumber = "1",
@@ -913,7 +903,6 @@ class ReportedAdjudicationServiceTest : ReportedAdjudicationTestBase() {
 
       it.hearings.add(
         Hearing(
-          locationId = 1,
           locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
           agencyId = "",
           chargeNumber = "1",
@@ -1257,7 +1246,6 @@ class ReportedAdjudicationServiceTest : ReportedAdjudicationTestBase() {
           it.hearings.add(
             Hearing(
               agencyId = "",
-              locationId = 1L,
               locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
               oicHearingId = 1L,
               oicHearingType = OicHearingType.GOV,
@@ -1288,7 +1276,6 @@ class ReportedAdjudicationServiceTest : ReportedAdjudicationTestBase() {
           it.hearings.add(
             Hearing(
               agencyId = "",
-              locationId = 1L,
               locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
               oicHearingId = 1L,
               oicHearingType = OicHearingType.GOV,
@@ -1340,7 +1327,6 @@ class ReportedAdjudicationServiceTest : ReportedAdjudicationTestBase() {
           it.hearings.add(
             Hearing(
               dateTimeOfHearing = LocalDateTime.now(),
-              locationId = 1,
               locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
               agencyId = "",
               oicHearingId = 1,
@@ -1379,7 +1365,6 @@ class ReportedAdjudicationServiceTest : ReportedAdjudicationTestBase() {
           it.hearings.add(
             Hearing(
               dateTimeOfHearing = LocalDateTime.now(),
-              locationId = 1,
               locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
               agencyId = "",
               oicHearingId = 1,
@@ -1411,7 +1396,6 @@ class ReportedAdjudicationServiceTest : ReportedAdjudicationTestBase() {
             Hearing(
               dateTimeOfHearing = LocalDateTime.now().plusDays(1),
               oicHearingType = OicHearingType.GOV_ADULT,
-              locationId = 1,
               locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
               agencyId = "",
               chargeNumber = "",
@@ -1912,7 +1896,6 @@ class ReportedAdjudicationServiceTest : ReportedAdjudicationTestBase() {
               dateTimeOfHearing = LocalDateTime.now().plusDays(1),
               oicHearingType = OicHearingType.INAD_ADULT,
               agencyId = "",
-              locationId = 1,
               locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
               chargeNumber = "",
               hearingOutcome = HearingOutcome(code = HearingOutcomeCode.ADJOURN, adjudicator = ""),
@@ -1951,7 +1934,6 @@ class ReportedAdjudicationServiceTest : ReportedAdjudicationTestBase() {
               dateTimeOfHearing = LocalDateTime.now().plusDays(1),
               oicHearingType = OicHearingType.INAD_ADULT,
               agencyId = "",
-              locationId = 1,
               locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2b"),
               chargeNumber = "",
             ),
@@ -1977,7 +1959,6 @@ class ReportedAdjudicationServiceTest : ReportedAdjudicationTestBase() {
               dateTimeOfHearing = LocalDateTime.now().plusDays(1),
               oicHearingType = OicHearingType.INAD_ADULT,
               agencyId = "",
-              locationId = 1,
               locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
               chargeNumber = "",
             ),

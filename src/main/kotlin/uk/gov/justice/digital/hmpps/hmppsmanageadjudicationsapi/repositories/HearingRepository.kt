@@ -18,7 +18,6 @@ interface HearingRepository : CrudRepository<Hearing, Long> {
     value = """
       SELECT ra.prisoner_number,
              h.date_time_of_hearing,
-             h.location_id,
              h.location_uuid,
              h.oic_hearing_type,
              h.id AS hearing_id
@@ -42,7 +41,6 @@ interface HearingsByPrisoner {
   fun getPrisonerNumber(): String
   fun getDateTimeOfHearing(): LocalDateTime
   fun getOicHearingType(): String
-  fun getLocationId(): Long?
   fun getLocationUuid(): UUID
   fun getHearingId(): Long
 }

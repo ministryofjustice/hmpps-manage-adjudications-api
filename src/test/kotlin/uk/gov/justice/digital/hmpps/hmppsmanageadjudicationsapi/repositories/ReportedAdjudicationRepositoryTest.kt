@@ -171,7 +171,6 @@ class ReportedAdjudicationRepositoryTest {
         it.hearings.add(
           Hearing(
             dateTimeOfHearing = LocalDateTime.now(),
-            locationId = 1,
             locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2a"),
             agencyId = "",
             chargeNumber = "",
@@ -215,9 +214,9 @@ class ReportedAdjudicationRepositoryTest {
       )
 
     assertThat(savedEntity)
-      .extracting("locationId", "dateTimeOfIncident", "dateTimeOfDiscovery", "handoverDeadline", "statement")
+      .extracting("locationUuid", "dateTimeOfIncident", "dateTimeOfDiscovery", "handoverDeadline", "statement")
       .contains(
-        adjudication.locationId,
+        adjudication.locationUuid,
         adjudication.dateTimeOfIncident,
         adjudication.dateTimeOfIncident.plusDays(1),
         adjudication.handoverDeadline,
@@ -294,7 +293,7 @@ class ReportedAdjudicationRepositoryTest {
 
     assertThat(savedEntity.hearings).hasSize(1)
       .extracting(
-        "locationId",
+        "locationUuid",
         "dateTimeOfHearing",
         "agencyId",
         "chargeNumber",
@@ -302,7 +301,7 @@ class ReportedAdjudicationRepositoryTest {
       )
       .contains(
         Tuple(
-          adjudication.hearings[0].locationId,
+          adjudication.hearings[0].locationUuid,
           adjudication.hearings[0].dateTimeOfHearing,
           adjudication.hearings[0].agencyId,
           adjudication.hearings[0].chargeNumber,
@@ -762,7 +761,6 @@ class ReportedAdjudicationRepositoryTest {
         it.hearings.add(
           Hearing(
             dateTimeOfHearing = LocalDateTime.now().minusDays(1),
-            locationId = 1,
             locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2b"),
             agencyId = "",
             oicHearingType = OicHearingType.GOV_ADULT,
@@ -773,7 +771,6 @@ class ReportedAdjudicationRepositoryTest {
         it.hearings.add(
           Hearing(
             dateTimeOfHearing = LocalDateTime.now().minusDays(1),
-            locationId = 1,
             locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2c"),
             agencyId = "",
             oicHearingType = OicHearingType.GOV_ADULT,
@@ -1220,7 +1217,6 @@ class ReportedAdjudicationRepositoryTest {
         it.hearings.clear()
         it.hearings.add(
           Hearing(
-            locationId = 1,
             locationUuid = UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2d"),
             dateTimeOfHearing = LocalDateTime.now(),
             chargeNumber = "12345-2",
