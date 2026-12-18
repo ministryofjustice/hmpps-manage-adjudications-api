@@ -3,7 +3,9 @@ package uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.integration
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.springframework.context.annotation.Import
+import org.springframework.http.client.reactive.ReactorClientHttpConnector
 import org.springframework.test.context.ActiveProfiles
+import reactor.netty.http.client.HttpClient
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.config.TestOAuth2Config
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.controllers.draft.DamageRequestItem
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.controllers.draft.DraftAdjudicationResponse
@@ -282,7 +284,11 @@ class ReportedAdjudicationIntTest : SqsIntegrationTestBase() {
 
     Thread.sleep(1000)
 
-    val accepted = webTestClient.put()
+    // Use a fresh HTTP connection for the request after the pause.
+    val accepted = webTestClient.mutate()
+      .clientConnector(ReactorClientHttpConnector(HttpClient.newConnection()))
+      .build()
+      .put()
       .uri("/reported-adjudications/${scenario.getGeneratedChargeNumber()}/status")
       .headers(setHeaders())
       .bodyValue(
