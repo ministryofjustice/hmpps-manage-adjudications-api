@@ -110,7 +110,6 @@ class DraftAdjudicationService(
     gender: Gender,
     agencyId: String,
     overrideAgencyId: String?,
-    locationId: Long? = null,
     dateTimeOfIncident: LocalDateTime,
     dateTimeOfDiscovery: LocalDateTime? = null,
     offenderBookingId: Long? = null,
@@ -127,7 +126,6 @@ class DraftAdjudicationService(
       agencyId = agencyId,
       overrideAgencyId = overrideAgencyId,
       incidentDetails = IncidentDetails(
-        locationId = locationId,
         locationUuid = locationUuid,
         dateTimeOfIncident = dateTimeOfIncident,
         dateTimeOfDiscovery = actualDateTimeOfDiscovery,
@@ -158,7 +156,6 @@ class DraftAdjudicationService(
 
   fun editIncidentDetails(
     id: Long,
-    locationId: Long? = null,
     locationUuid: UUID,
     dateTimeOfIncident: LocalDateTime,
     dateTimeOfDiscovery: LocalDateTime?,
@@ -168,7 +165,6 @@ class DraftAdjudicationService(
     val draftAdjudication = find(id)
     val actualDateTimeOfDiscovery = dateTimeOfDiscovery ?: dateTimeOfIncident
 
-    draftAdjudication.incidentDetails.locationId = locationId
     draftAdjudication.incidentDetails.locationUuid = locationUuid
     draftAdjudication.incidentDetails.dateTimeOfIncident = dateTimeOfIncident
     draftAdjudication.incidentDetails.dateTimeOfDiscovery = actualDateTimeOfDiscovery

@@ -42,7 +42,6 @@ data class ReportedAdjudication(
   var originatingAgencyId: String,
   var overrideAgencyId: String? = null,
   var lastModifiedAgencyId: String? = null,
-  var locationId: Long? = null,
   var locationUuid: UUID,
   var dateTimeOfIncident: LocalDateTime,
   var dateTimeOfDiscovery: LocalDateTime,
@@ -185,7 +184,6 @@ data class ReportedAdjudication(
       chargeNumber = chargeNumber,
       prisonerNumber = prisonerNumber,
       incidentDetails = IncidentDetailsDto(
-        locationId = locationId,
         locationUuid = locationUuid,
         dateTimeOfIncident = dateTimeOfIncident,
         dateTimeOfDiscovery = dateTimeOfDiscovery,

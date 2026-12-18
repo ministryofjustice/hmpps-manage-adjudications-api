@@ -23,9 +23,9 @@ import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.OicHear
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.ReportedAdjudicationStatus
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.services.AdjudicationDomainEventType
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.services.reported.HearingService
+import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.LOCATION_UUID_1
 import java.time.LocalDate
 import java.time.LocalDateTime
-import java.util.*
 
 @WebMvcTest(
   HearingController::class,
@@ -43,7 +43,6 @@ class HearingControllerTest : TestControllerBase() {
       whenever(
         hearingService.createHearing(
           ArgumentMatchers.anyString(),
-          ArgumentMatchers.anyLong(),
           any(),
           any(),
           any(),
@@ -84,8 +83,7 @@ class HearingControllerTest : TestControllerBase() {
         .andExpect(MockMvcResultMatchers.status().isCreated)
       verify(hearingService).createHearing(
         "1",
-        HEARING_REQUEST.locationId,
-        locationUuid = UUID.fromString("0194ac91-b762-7baf-a52e-725d34f05a78"),
+        locationUuid = LOCATION_UUID_1,
         HEARING_REQUEST.dateTimeOfHearing,
         HEARING_REQUEST.oicHearingType,
       )
@@ -166,7 +164,6 @@ class HearingControllerTest : TestControllerBase() {
       whenever(
         hearingService.amendHearing(
           ArgumentMatchers.anyString(),
-          ArgumentMatchers.anyLong(),
           any(),
           any(),
           any(),
@@ -207,8 +204,7 @@ class HearingControllerTest : TestControllerBase() {
         .andExpect(MockMvcResultMatchers.status().isOk)
       verify(hearingService).amendHearing(
         "1",
-        HEARING_REQUEST.locationId,
-        locationUuid = UUID.fromString("0194ac91-b762-7baf-a52e-725d34f05a78"),
+        locationUuid = LOCATION_UUID_1,
         HEARING_REQUEST.dateTimeOfHearing,
         HEARING_REQUEST.oicHearingType,
       )
@@ -323,8 +319,7 @@ class HearingControllerTest : TestControllerBase() {
 
   companion object {
     private val HEARING_REQUEST = HearingRequest(
-      locationId = 1L,
-      locationUuid = UUID.fromString("0194ac91-b762-7baf-a52e-725d34f05a78"),
+      locationUuid = LOCATION_UUID_1,
       dateTimeOfHearing = LocalDateTime.now(),
       oicHearingType = OicHearingType.GOV,
     )
@@ -339,8 +334,7 @@ class HearingControllerTest : TestControllerBase() {
           prisonerNumber = "123",
           oicHearingType = OicHearingType.GOV,
           status = ReportedAdjudicationStatus.SCHEDULED,
-          locationId = 1,
-          locationUuid = UUID.fromString("0194ac91-b762-7baf-a52e-725d34f05a78"),
+          locationUuid = LOCATION_UUID_1,
         ),
       )
   }

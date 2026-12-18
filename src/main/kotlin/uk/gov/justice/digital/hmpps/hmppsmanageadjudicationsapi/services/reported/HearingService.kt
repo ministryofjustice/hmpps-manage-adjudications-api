@@ -43,7 +43,6 @@ class HearingService(
 
   fun createHearing(
     chargeNumber: String,
-    locationId: Long? = null,
     locationUuid: UUID,
     dateTimeOfHearing: LocalDateTime,
     oicHearingType: OicHearingType,
@@ -63,7 +62,6 @@ class HearingService(
         Hearing(
           agencyId = authenticationFacade.activeCaseload,
           chargeNumber = reportedAdjudication.chargeNumber,
-          locationId = locationId,
           locationUuid = locationUuid,
           dateTimeOfHearing = dateTimeOfHearing,
           oicHearingType = oicHearingType,
@@ -83,7 +81,6 @@ class HearingService(
 
   fun amendHearing(
     chargeNumber: String,
-    locationId: Long? = null,
     locationUuid: UUID,
     dateTimeOfHearing: LocalDateTime,
     oicHearingType: OicHearingType,
@@ -98,7 +95,6 @@ class HearingService(
 
     hearingToEdit.let {
       it.dateTimeOfHearing = dateTimeOfHearing
-      it.locationId = locationId
       it.locationUuid = locationUuid
       it.oicHearingType = oicHearingType
     }
@@ -159,7 +155,6 @@ class HearingService(
       hearing =
       HearingDto(
         id = it.getHearingId(),
-        locationId = it.getLocationId(),
         locationUuid = it.getLocationUuid(),
         dateTimeOfHearing = it.getDateTimeOfHearing(),
         oicHearingType = OicHearingType.valueOf(it.getOicHearingType()),
@@ -181,7 +176,6 @@ class HearingService(
       chargeNumber = it.chargeNumber,
       oicHearingType = it.oicHearingType,
       status = adjudication.status,
-      locationId = it.locationId,
       locationUuid = it.locationUuid,
     )
   }.sortedBy { it.dateTimeOfHearing }

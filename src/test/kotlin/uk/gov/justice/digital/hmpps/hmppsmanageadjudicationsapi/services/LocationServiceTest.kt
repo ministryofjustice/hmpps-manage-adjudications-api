@@ -13,8 +13,8 @@ import org.springframework.http.HttpStatus
 import org.springframework.web.reactive.function.client.WebClient
 import org.springframework.web.reactive.function.client.WebClientResponseException
 import reactor.core.publisher.Mono
+import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.LOCATION_UUID_2
 import java.nio.charset.StandardCharsets
-import java.util.*
 
 class LocationServiceTest {
   // Mock the WebClient(s) your service expects:
@@ -29,7 +29,7 @@ class LocationServiceTest {
     @Test
     fun `Given a valid DPS locationId, When getLocationDetail is called, Then it returns the LocationDetailResponse`() {
       // Given
-      val locationUuid = UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff")
+      val locationUuid = LOCATION_UUID_2
       val expectedResponse = LocationDetailResponse(
         id = "A-DPS-LOC",
         prisonId = "MDI",
@@ -65,7 +65,7 @@ class LocationServiceTest {
     @Test
     fun `Given the location is not found, When WebClient throws 404, Then getLocationDetail returns null`() {
       // Given
-      val locationUuid = UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff")
+      val locationUuid = LOCATION_UUID_2
       val errorJson = """
         {
           "status": 404,
@@ -105,7 +105,7 @@ class LocationServiceTest {
 
     @Test
     fun `Given the location service is unavailable, When WebClient throws 503, Then the exception is propagated`() {
-      val locationUuid = UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff")
+      val locationUuid = LOCATION_UUID_2
       val serviceUnavailableException = WebClientResponseException.create(
         HttpStatus.SERVICE_UNAVAILABLE.value(),
         "Service Unavailable",
@@ -135,7 +135,7 @@ class LocationServiceTest {
     @Test
     fun `Given an unexpected exception, When getLocationDetail is called, Then it throws a RuntimeException`() {
       // Given
-      val locationUuid = UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff")
+      val locationUuid = LOCATION_UUID_2
 
       val requestHeadersUriSpec = mock<WebClient.RequestHeadersUriSpec<*>>()
       val requestHeadersSpec = mock<WebClient.RequestHeadersSpec<*>>()
