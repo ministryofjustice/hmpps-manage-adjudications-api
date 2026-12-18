@@ -23,8 +23,8 @@ repositories {
   mavenCentral()
 }
 
-extra["jackson-2-bom.version"] = "2.22.4"
-extra["jackson-bom.version"] = "3.3.0"
+extra["jackson-2-bom.version"] = "2.23.1"
+extra["jackson-bom.version"] = "3.3.1"
 extra["logback.version"] = "1.6.5"
 extra["httpcore5.version"] = "5.4.3"
 extra["postgresql.version"] = "42.7.15"
