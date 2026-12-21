@@ -28,7 +28,7 @@ import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.services.Inciden
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.services.OffenceCodes
 
 /** Verifies the reporting catalogue against both the Kotlin codes and a Flyway-migrated database. */
-class ReportingReferenceDataTest : IntegrationTestBase() {
+class ReportingReferenceDataTest : SqsIntegrationTestBase() {
   @Autowired
   private lateinit var jdbcTemplate: JdbcTemplate
 

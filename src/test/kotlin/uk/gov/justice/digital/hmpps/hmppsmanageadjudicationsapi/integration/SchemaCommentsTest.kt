@@ -13,12 +13,12 @@ import org.springframework.jdbc.core.JdbcTemplate
  * Glue crawl share one source of truth. Nothing else would notice a new column arriving undocumented,
  * and in this schema an undocumented column is quite likely to be criminal offence data.
  *
- * Extends [IntegrationTestBase] because it is the only @SpringBootTest in the repo, so it is what
+ * Extends [IntegrationTestBase] via [SqsIntegrationTestBase] because it is the only @SpringBootTest in the repo, so it is what
  * gives this test a real Flyway-migrated Postgres. It also pins the test to the "test" profile, which
  * matters: the default datasource in application.yml is an H2 URL, and pg_description does not exist
  * there.
  */
-class SchemaCommentsTest : IntegrationTestBase() {
+class SchemaCommentsTest : SqsIntegrationTestBase() {
 
   @Autowired
   private lateinit var jdbcTemplate: JdbcTemplate
