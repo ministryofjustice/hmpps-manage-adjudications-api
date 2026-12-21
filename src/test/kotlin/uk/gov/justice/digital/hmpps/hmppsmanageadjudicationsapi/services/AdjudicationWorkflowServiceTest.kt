@@ -45,6 +45,8 @@ import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.services.draft.D
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.services.draft.ValidationChecks
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.services.reported.ReportedAdjudicationTestBase
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.EntityBuilder
+import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.LOCATION_UUID_1
+import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.LOCATION_UUID_2
 import java.time.Clock
 import java.time.Instant
 import java.time.LocalDateTime
@@ -79,8 +81,7 @@ class AdjudicationWorkflowServiceTest : ReportedAdjudicationTestBase() {
       reportByUserId = "A_SMITH",
       agencyId = "MDI",
       incidentDetails = IncidentDetails(
-        locationId = 2L,
-        locationUuid = UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"),
+        locationUuid = LOCATION_UUID_2,
         dateTimeOfIncident = DATE_TIME_OF_INCIDENT,
         dateTimeOfDiscovery = DATE_TIME_OF_INCIDENT.plusDays(1),
         handoverDeadline = DATE_TIME_REPORTED_ADJUDICATION_EXPIRES,
@@ -150,12 +151,11 @@ class AdjudicationWorkflowServiceTest : ReportedAdjudicationTestBase() {
         .extracting("prisonerNumber", "id", "chargeNumber", "startedByUserId", "gender")
         .contains("A12345", 1L, "1235", "A_SMITH", Gender.MALE)
       assertThat(createdDraft.incidentDetails)
-        .extracting("dateTimeOfIncident", "handoverDeadline", "locationId", "locationUuid")
+        .extracting("dateTimeOfIncident", "handoverDeadline", "locationUuid")
         .contains(
           DATE_TIME_OF_INCIDENT,
           DATE_TIME_REPORTED_ADJUDICATION_EXPIRES,
-          2L,
-          UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"),
+          LOCATION_UUID_2,
         )
       assertThat(createdDraft.incidentRole)
         .extracting(
@@ -234,8 +234,7 @@ class AdjudicationWorkflowServiceTest : ReportedAdjudicationTestBase() {
         gender = Gender.MALE,
         agencyId = "MDI",
         incidentDetails = incidentDetails(
-          1L,
-          locationUuid = UUID.fromString("0194ac91-b762-7baf-a52e-725d34f05a78"),
+          locationUuid = LOCATION_UUID_1,
           incidentTime,
         ),
         incidentRole = incidentRoleWithAllValuesSet(),
@@ -278,7 +277,6 @@ class AdjudicationWorkflowServiceTest : ReportedAdjudicationTestBase() {
 
       assertThat(reportedAdjudicationArgumentCaptor.value)
         .extracting(
-          "locationId",
           "locationUuid",
           "dateTimeOfIncident",
           "handoverDeadline",
@@ -288,8 +286,7 @@ class AdjudicationWorkflowServiceTest : ReportedAdjudicationTestBase() {
           "statement",
         )
         .contains(
-          1L,
-          UUID.fromString("0194ac91-b762-7baf-a52e-725d34f05a78"),
+          LOCATION_UUID_1,
           incidentTime,
           DATE_TIME_REPORTED_ADJUDICATION_EXPIRES,
           INCIDENT_ROLE_CODE,
@@ -360,8 +357,7 @@ class AdjudicationWorkflowServiceTest : ReportedAdjudicationTestBase() {
             gender = Gender.MALE,
             agencyId = "MDI",
             incidentDetails = incidentDetails(
-              2L,
-              locationUuid = UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"),
+              locationUuid = LOCATION_UUID_2,
               now,
             ),
           ).also {
@@ -424,8 +420,7 @@ class AdjudicationWorkflowServiceTest : ReportedAdjudicationTestBase() {
             chargeNumber = "123",
             agencyId = "MDI",
             incidentDetails = incidentDetails(
-              2L,
-              locationUuid = UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"),
+              locationUuid = LOCATION_UUID_2,
               incidentTime,
             ),
             incidentRole = incidentRoleWithNoValuesSet(),
@@ -501,8 +496,7 @@ class AdjudicationWorkflowServiceTest : ReportedAdjudicationTestBase() {
             reportByUserId = "A_SMITH",
             agencyId = "MDI",
             incidentDetails = DraftAdjudicationServiceTest.incidentDetails(
-              1L,
-              locationUuid = UUID.fromString("0194ac91-b762-7baf-a52e-725d34f05a78"),
+              locationUuid = LOCATION_UUID_1,
               clock,
             ),
             incidentRole = DraftAdjudicationServiceTest.incidentRoleWithAllValuesSet(),
@@ -576,7 +570,7 @@ class AdjudicationWorkflowServiceTest : ReportedAdjudicationTestBase() {
 
       assertThat(reportedAdjudicationArgumentCaptor.value)
         .extracting(
-          "locationId",
+          "locationUuid",
           "dateTimeOfIncident",
           "handoverDeadline",
           "incidentRoleCode",
@@ -585,7 +579,7 @@ class AdjudicationWorkflowServiceTest : ReportedAdjudicationTestBase() {
           "statement",
         )
         .contains(
-          1L,
+          LOCATION_UUID_1,
           LocalDateTime.now(clock),
           DATE_TIME_REPORTED_ADJUDICATION_EXPIRES,
           INCIDENT_ROLE_CODE,
@@ -697,8 +691,7 @@ class AdjudicationWorkflowServiceTest : ReportedAdjudicationTestBase() {
             reportByUserId = "A_SMITH",
             agencyId = "MDI",
             incidentDetails = DraftAdjudicationServiceTest.incidentDetails(
-              1L,
-              locationUuid = UUID.fromString("0194ac91-b762-7baf-a52e-725d34f05a78"),
+              locationUuid = LOCATION_UUID_1,
               clock,
             ),
             incidentRole = DraftAdjudicationServiceTest.incidentRoleWithAllValuesSet(),
@@ -764,16 +757,14 @@ class AdjudicationWorkflowServiceTest : ReportedAdjudicationTestBase() {
 
     fun incidentRoleWithNoValuesSet(): IncidentRole = IncidentRole(null, null, null, null)
 
-    fun incidentDetails(locationId: Long? = null, locationUuid: UUID, clock: Clock) = IncidentDetails(
-      locationId = locationId,
+    fun incidentDetails(locationUuid: UUID, clock: Clock) = IncidentDetails(
       locationUuid = locationUuid,
       dateTimeOfIncident = LocalDateTime.now(clock),
       dateTimeOfDiscovery = LocalDateTime.now(clock).plusDays(1),
       handoverDeadline = DATE_TIME_DRAFT_ADJUDICATION_HANDOVER_DEADLINE,
     )
 
-    fun incidentDetails(locationId: Long? = null, locationUuid: UUID, now: LocalDateTime) = IncidentDetails(
-      locationId = locationId,
+    fun incidentDetails(locationUuid: UUID, now: LocalDateTime) = IncidentDetails(
       locationUuid = locationUuid,
       dateTimeOfIncident = now,
       dateTimeOfDiscovery = now.plusDays(1),

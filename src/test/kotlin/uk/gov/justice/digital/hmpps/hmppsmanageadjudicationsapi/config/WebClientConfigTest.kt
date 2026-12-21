@@ -23,7 +23,6 @@ class WebClientConfigTest {
     .withBean(OAuth2AuthorizedClientProvider::class.java, Supplier { mock() })
     .withPropertyValues(
       "hmpps.auth.url=http://localhost:8090/auth",
-      "prison.nomis.location.api.endpoint.url=http://localhost:8091",
       "prison.location.api.endpoint.url=http://localhost:8092",
       "prison.prisoner-search.api.endpoint.url=http://localhost:8093",
     )

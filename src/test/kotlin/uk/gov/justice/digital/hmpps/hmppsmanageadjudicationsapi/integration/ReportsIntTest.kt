@@ -17,8 +17,8 @@ import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.services.Locatio
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.services.LocationService
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.services.PrisonerResponse
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.services.PrisonerSearchService
+import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.LOCATION_UUID_3
 import java.time.format.DateTimeFormatter
-import java.util.*
 
 @Import(TestOAuth2Config::class)
 class ReportsIntTest : SqsIntegrationTestBase() {
@@ -485,10 +485,10 @@ class ReportsIntTest : SqsIntegrationTestBase() {
     whenever(prisonerSearchService.getPrisonerDetail("ANY_PRN"))
       .thenReturn(PrisonerResponse("Jane", "Doe"))
 
-    whenever(locationService.getLocationDetail(UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2c")))
+    whenever(locationService.getLocationDetail(LOCATION_UUID_3))
       .thenReturn(
         LocationDetailResponse(
-          "9d306768-26a3-4bce-8b5d-3ec0f8a57b2c",
+          LOCATION_UUID_3.toString(),
           "LEI",
           "MAX",
           "RES-AWING-AWING",
@@ -515,10 +515,10 @@ class ReportsIntTest : SqsIntegrationTestBase() {
     whenever(prisonerSearchService.getPrisonerDetail("ANY_PRN"))
       .thenReturn(PrisonerResponse("Jane", "Doe"))
 
-    whenever(locationService.getLocationDetail(UUID.fromString("9d306768-26a3-4bce-8b5d-3ec0f8a57b2c")))
+    whenever(locationService.getLocationDetail(LOCATION_UUID_3))
       .thenReturn(
         LocationDetailResponse(
-          "9d306768-26a3-4bce-8b5d-3ec0f8a57b2c",
+          LOCATION_UUID_3.toString(),
           "LEI",
           "MAX",
           "RES-AWING-AWING",

@@ -14,7 +14,6 @@ import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.Reporte
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.WitnessCode
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.repositories.DraftAdjudicationRepositoryTest
 import java.time.LocalDateTime
-import java.util.*
 
 class EntityBuilder {
 
@@ -33,8 +32,7 @@ class EntityBuilder {
     offenderBookingId = offenderBookingId,
     gender = Gender.MALE,
     originatingAgencyId = agencyId,
-    locationId = 2,
-    locationUuid = UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"),
+    locationUuid = LOCATION_UUID_2,
     dateTimeOfIncident = dateTime,
     dateTimeOfDiscovery = dateTime.plusDays(1),
     handoverDeadline = dateTime.plusDays(2),
@@ -97,8 +95,7 @@ class EntityBuilder {
     hearingId: Long? = 1L,
   ) = Hearing(
     id = hearingId,
-    locationId = 1L,
-    locationUuid = UUID.fromString("0194ac91-6646-7bdb-b8f8-584844283a3a"),
+    locationUuid = LOCATION_UUID_4,
     dateTimeOfHearing = dateTime.plusWeeks(1),
     agencyId = agencyId,
     chargeNumber = chargeNumber,

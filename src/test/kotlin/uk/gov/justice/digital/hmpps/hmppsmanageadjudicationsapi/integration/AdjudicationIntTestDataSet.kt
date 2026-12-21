@@ -15,7 +15,6 @@ data class AdjudicationIntTestDataSet(
   val offenderBookingId: Long,
   val gender: Gender = Gender.MALE,
   val agencyId: String,
-  val locationId: Long? = null,
   val locationName: String? = null,
   val locationUuid: UUID,
   val dateTimeOfIncident: LocalDateTime,

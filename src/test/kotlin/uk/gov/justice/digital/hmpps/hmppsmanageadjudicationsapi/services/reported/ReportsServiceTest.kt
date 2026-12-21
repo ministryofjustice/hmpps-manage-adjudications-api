@@ -19,10 +19,11 @@ import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.entities.Reporte
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.services.reported.ReportsService.Companion.transferOutAndHearingsToScheduledCutOffDate
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.services.reported.ReportsService.Companion.transferOutStatuses
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.services.reported.ReportsService.Companion.transferReviewStatuses
+import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.LOCATION_UUID_2
+import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.LOCATION_UUID_3
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
-import java.util.*
 
 class ReportsServiceTest : ReportedAdjudicationTestBase() {
 
@@ -261,8 +262,8 @@ class ReportsServiceTest : ReportedAdjudicationTestBase() {
         )
 
       assertThat(response.first { it.chargeNumber == "3" }.incidentDetails)
-        .extracting("dateTimeOfDiscovery", "locationId", "locationUuid")
-        .contains(first.dateTimeOfDiscovery, 2L, UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"))
+        .extracting("dateTimeOfDiscovery", "locationUuid")
+        .contains(first.dateTimeOfDiscovery, LOCATION_UUID_2)
     }
 
     @Test
@@ -282,8 +283,8 @@ class ReportsServiceTest : ReportedAdjudicationTestBase() {
         )
 
       assertThat(response.first().incidentDetails)
-        .extracting("dateTimeOfDiscovery", "locationId", "locationUuid")
-        .contains(third.dateTimeOfDiscovery, 2L, UUID.fromString("0194ac90-2def-7c63-9f46-b3ccc911fdff"))
+        .extracting("dateTimeOfDiscovery", "locationUuid")
+        .contains(third.dateTimeOfDiscovery, LOCATION_UUID_2)
     }
 
     @Test
@@ -303,8 +304,8 @@ class ReportsServiceTest : ReportedAdjudicationTestBase() {
         )
 
       assertThat(response.first().incidentDetails)
-        .extracting("dateTimeOfDiscovery", "locationId", "locationUuid")
-        .contains(second.dateTimeOfDiscovery, 3L, UUID.fromString("0194ac91-0968-75b1-b304-73e905ab934d"))
+        .extracting("dateTimeOfDiscovery", "locationUuid")
+        .contains(second.dateTimeOfDiscovery, LOCATION_UUID_3)
     }
   }
 
@@ -606,8 +607,7 @@ class ReportsServiceTest : ReportedAdjudicationTestBase() {
       dateTime = now.minusDays(2),
     ).also {
       it.status = ReportedAdjudicationStatus.UNSCHEDULED
-      it.locationId = 3
-      it.locationUuid = UUID.fromString("0194ac91-0968-75b1-b304-73e905ab934d")
+      it.locationUuid = LOCATION_UUID_3
       it.createDateTime = now
       it.createdByUserId = "testing"
     }
