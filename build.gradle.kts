@@ -3,7 +3,7 @@ import uk.gov.justice.digital.hmpps.gradle.PortForwardRedisTask
 import uk.gov.justice.digital.hmpps.gradle.RevealSecretsTask
 
 plugins {
-  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.2"
+  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.6"
   id("jacoco")
   kotlin("plugin.spring") version "2.4.21"
   kotlin("plugin.jpa") version "2.4.21"
@@ -23,10 +23,9 @@ repositories {
   mavenCentral()
 }
 
-extra["jackson-2-bom.version"] = "2.22.4"
-extra["jackson-bom.version"] = "3.3.0"
+extra["jackson-2-bom.version"] = "2.23.1"
+extra["jackson-bom.version"] = "3.3.1"
 extra["logback.version"] = "1.6.5"
-extra["netty.version"] = "4.2.18.Final"
 extra["httpcore5.version"] = "5.4.3"
 extra["postgresql.version"] = "42.7.15"
 
