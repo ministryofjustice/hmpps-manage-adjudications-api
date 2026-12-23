@@ -404,6 +404,35 @@ class ReportsIntTest : SqsIntegrationTestBase() {
   }
 
   @Test
+  fun `get reports for prisoner at an agency, a page at a time`() {
+    listOf(0L, 1L).forEach { plusDays ->
+      val testData = IntegrationTestData.getDefaultAdjudication(prisonerNumber = "AGENCY", plusDays = plusDays)
+      initDataForUnScheduled(testData = testData).createHearing(oicHearingType = OicHearingType.INAD_ADULT)
+        .createChargeProved().createPunishments(punishmentType = PunishmentType.ADDITIONAL_DAYS)
+    }
+    val agencyId = IntegrationTestData.DEFAULT_AGENCY_ID
+
+    listOf("", "&ada=true").forEach { punishmentFilter ->
+      webTestClient.get()
+        .uri("/reported-adjudications/bookings/prisoner/AGENCY?status=CHARGE_PROVED&agency=$agencyId$punishmentFilter&page=1&size=1&sort=date_time_of_discovery,DESC")
+        .headers(setHeaders(username = "P_NESS"))
+        .exchange()
+        .expectStatus().isOk
+        .expectBody()
+        .jsonPath("$.content.size()").isEqualTo(1)
+        .jsonPath("$.totalElements").isEqualTo(2)
+    }
+
+    webTestClient.get()
+      .uri("/reported-adjudications/bookings/prisoner/AGENCY?status=CHARGE_PROVED&agency=XYZ&ada=true&page=0&size=20")
+      .headers(setHeaders(username = "P_NESS"))
+      .exchange()
+      .expectStatus().isOk
+      .expectBody()
+      .jsonPath("$.totalElements").isEqualTo(0)
+  }
+
+  @Test
   fun `get all reports for prisoner`() {
     val testData = IntegrationTestData.getDefaultAdjudication(prisonerNumber = "REPORT2")
     initDataForUnScheduled(testData = testData)
