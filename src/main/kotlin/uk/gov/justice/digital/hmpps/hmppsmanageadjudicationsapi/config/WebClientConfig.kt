@@ -15,6 +15,7 @@ class WebClientConfig(
   @Value("\${hmpps.auth.url}") val authBaseUri: String,
   @Value("\${prison.location.api.endpoint.url}") val prisonLocationDetailBaseUri: String,
   @Value("\${prison.prisoner-search.api.endpoint.url}") val prisonerSearchBaseUri: String,
+  @Value("\${prison.person-location.api.endpoint.url}") val personLocationBaseUri: String,
   @Value("\${prison.timeout:30s}") private val apiTimeout: Duration,
 ) {
 
@@ -40,4 +41,9 @@ class WebClientConfig(
   fun prisonerSearchWebClient(authorizedClientManager: OAuth2AuthorizedClientManager, builder: WebClient.Builder) = builder
     .authorisedWebClient(authorizedClientManager, "prisoner-search-api", prisonerSearchBaseUri, apiTimeout)
     .also { log.info("WEB CLIENT CONFIG: creating prisoner search api web client") }
+
+  @Bean("personLocationWebClient")
+  fun personLocationWebClient(authorizedClientManager: OAuth2AuthorizedClientManager, builder: WebClient.Builder) = builder
+    .authorisedWebClient(authorizedClientManager, "person-location-api", personLocationBaseUri, apiTimeout)
+    .also { log.info("WEB CLIENT CONFIG: creating person location api web client") }
 }

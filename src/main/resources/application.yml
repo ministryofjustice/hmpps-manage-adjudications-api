@@ -64,6 +64,12 @@ spring:
             client-secret: ${system.client.secret}
             authorization-grant-type: client_credentials
             scope: read
+          person-location-api:
+            provider: hmpps-auth
+            client-id: ${system.client.id}
+            client-secret: ${system.client.secret}
+            authorization-grant-type: client_credentials
+            scope: read
         provider:
           hmpps-auth:
             token-uri: ${hmpps.auth.url}/oauth/token
@@ -140,4 +146,8 @@ prison:
     api:
       endpoint:
         url: ${PRISONER_SEARCH_BASE_DOMAIN:https://prisoner-search-dev.prison.service.justice.gov.uk}
+  person-location:
+    api:
+      endpoint:
+        url: ${PERSON_LOCATION_BASE_DOMAIN:https://person-location-api-dev.hmpps.service.justice.gov.uk}
   timeout: 10s
