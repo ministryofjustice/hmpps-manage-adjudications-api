@@ -320,6 +320,35 @@ interface ReportedAdjudicationRepository : CrudRepository<ReportedAdjudication, 
     pageable: Pageable,
   ): Page<ReportedAdjudication>
 
+  @Query(
+    value = "select * from reported_adjudications ra $PRISONER_AT_AGENCIES_REPORTS_WITH_DATE_WHERE_CLAUSE",
+    nativeQuery = true,
+  )
+  fun findAdjudicationsForPrisonerAtAgencies(
+    @Param("prisonerNumber") prisonerNumber: String,
+    @Param("agencies") agencies: List<String>,
+    @Param("startDate") startDate: LocalDateTime,
+    @Param("endDate") endDate: LocalDateTime,
+    @Param("statuses") statuses: List<String>,
+    pageable: Pageable,
+  ): Page<ReportedAdjudication>
+
+  @Query(
+    value = "select distinct ra.* from reported_adjudications ra $PRISONER_AT_AGENCIES_REPORTS_AND_PUNISHMENTS_WITH_DATE_WHERE_CLAUSE",
+    nativeQuery = true,
+  )
+  fun findAdjudicationsForPrisonerAtAgenciesWithPunishments(
+    @Param("prisonerNumber") prisonerNumber: String,
+    @Param("agencies") agencies: List<String>,
+    @Param("startDate") startDate: LocalDateTime,
+    @Param("endDate") endDate: LocalDateTime,
+    @Param("statuses") statuses: List<String>,
+    @Param("ada") ada: Boolean,
+    @Param("pada") pada: Boolean,
+    @Param("suspended") suspended: Boolean,
+    pageable: Pageable,
+  ): Page<ReportedAdjudication>
+
   fun findByPrisonerNumber(prisonerNumber: String): List<ReportedAdjudication>
 
   fun findByPrisonerNumberAndDateTimeOfDiscoveryBetween(
@@ -448,6 +477,12 @@ interface ReportedAdjudicationRepository : CrudRepository<ReportedAdjudication, 
       where ra.prisoner_number = :prisonerNumber 
       and $PUNISHMENTS_FILTER and $DATE_AND_STATUS_FILTER
       """
+
+    const val PRISONER_AT_AGENCIES_REPORTS_WITH_DATE_WHERE_CLAUSE =
+      "$PRISONER_REPORTS_WITH_DATE_WHERE_CLAUSE $AGENCIES_INC_TRANSFERS_FILTER"
+
+    const val PRISONER_AT_AGENCIES_REPORTS_AND_PUNISHMENTS_WITH_DATE_WHERE_CLAUSE =
+      "$PRISONER_REPORTS_AND_PUNISHMENTS_WITH_DATE_WHERE_CLAUSE $AGENCIES_INC_TRANSFERS_FILTER"
 
     const val ALL_REPORTS_WHERE_CLAUSE = "where $DATE_AND_STATUS_FILTER $AGENCY_AND_TRANSFER_STATUS_FILTER"
 

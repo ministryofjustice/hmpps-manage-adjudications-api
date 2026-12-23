@@ -247,40 +247,66 @@ class ReportsService(
     )
   }
 
+  /** With no agencies, reports from every prison are returned */
   fun getAdjudicationsForPrisoner(
     prisonerNumber: String,
     startDate: LocalDate? = null,
     endDate: LocalDate? = null,
     statuses: List<ReportedAdjudicationStatus>?,
+    agencies: List<String>? = null,
     ada: Boolean,
     pada: Boolean,
     suspended: Boolean,
     pageable: Pageable,
-  ): Page<ReportedAdjudicationDto> = if (!ada && !suspended && !pada) {
-    reportedAdjudicationRepository.findAdjudicationsForPrisoner(
-      prisonerNumber = prisonerNumber,
-      startDate = reportsFrom(startDate ?: minDate),
-      endDate = reportsTo(endDate ?: LocalDate.now()),
-      statuses = (statuses ?: ReportedAdjudicationStatus.entries).map { it.name },
-      pageable = pageable,
-    )
-  } else {
-    reportedAdjudicationRepository.findAdjudicationsForPrisonerWithPunishments(
-      prisonerNumber = prisonerNumber,
-      startDate = reportsFrom(startDate ?: minDate),
-      endDate = reportsTo(endDate ?: LocalDate.now()),
-      statuses = (statuses ?: ReportedAdjudicationStatus.entries).map { it.name },
-      ada = ada,
-      pada = pada,
-      suspended = suspended,
-      pageable = pageable,
-    )
-  }.map {
-    it.toDto(
-      offenceCodeLookupService = offenceCodeLookupService,
-      activeCaseload = authenticationFacade.activeCaseload,
-      isAlo = authenticationFacade.isAlo,
-    )
+  ): Page<ReportedAdjudicationDto> {
+    val from = reportsFrom(startDate ?: minDate)
+    val to = reportsTo(endDate ?: LocalDate.now())
+    val statusNames = (statuses ?: ReportedAdjudicationStatus.entries).map { it.name }
+    val withPunishments = ada || pada || suspended
+    return when {
+      agencies.isNullOrEmpty() && !withPunishments -> reportedAdjudicationRepository.findAdjudicationsForPrisoner(
+        prisonerNumber = prisonerNumber,
+        startDate = from,
+        endDate = to,
+        statuses = statusNames,
+        pageable = pageable,
+      )
+      agencies.isNullOrEmpty() -> reportedAdjudicationRepository.findAdjudicationsForPrisonerWithPunishments(
+        prisonerNumber = prisonerNumber,
+        startDate = from,
+        endDate = to,
+        statuses = statusNames,
+        ada = ada,
+        pada = pada,
+        suspended = suspended,
+        pageable = pageable,
+      )
+      !withPunishments -> reportedAdjudicationRepository.findAdjudicationsForPrisonerAtAgencies(
+        prisonerNumber = prisonerNumber,
+        agencies = agencies,
+        startDate = from,
+        endDate = to,
+        statuses = statusNames,
+        pageable = pageable,
+      )
+      else -> reportedAdjudicationRepository.findAdjudicationsForPrisonerAtAgenciesWithPunishments(
+        prisonerNumber = prisonerNumber,
+        agencies = agencies,
+        startDate = from,
+        endDate = to,
+        statuses = statusNames,
+        ada = ada,
+        pada = pada,
+        suspended = suspended,
+        pageable = pageable,
+      )
+    }.map {
+      it.toDto(
+        offenceCodeLookupService = offenceCodeLookupService,
+        activeCaseload = authenticationFacade.activeCaseload,
+        isAlo = authenticationFacade.isAlo,
+      )
+    }
   }
 
   fun getReportsForPrisoner(prisonerNumber: String): List<ReportedAdjudicationDto> = reportedAdjudicationRepository.findByPrisonerNumber(prisonerNumber = prisonerNumber)
