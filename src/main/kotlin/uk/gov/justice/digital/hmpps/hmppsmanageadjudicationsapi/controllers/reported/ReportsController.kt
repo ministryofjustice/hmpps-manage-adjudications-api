@@ -400,6 +400,11 @@ class ReportsController(
       description = "list of status filter for reports, if null will return all",
     ),
     Parameter(
+      name = "agency",
+      required = false,
+      description = "optional list of agencies where the report was made or transferred to; if not given, reports from every agency are returned",
+    ),
+    Parameter(
       name = "ada",
       required = false,
       description = "show reports with ADA",
@@ -426,6 +431,7 @@ class ReportsController(
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     endDate: LocalDate? = null,
     @RequestParam(name = "status", required = false) statuses: List<ReportedAdjudicationStatus>? = null,
+    @RequestParam(name = "agency", required = false) agencies: List<String>? = null,
     @RequestParam(name = "ada", required = false) ada: Boolean = false,
     @RequestParam(name = "pada", required = false) pada: Boolean = false,
     @RequestParam(name = "suspended", required = false) suspended: Boolean = false,
@@ -435,6 +441,7 @@ class ReportsController(
     startDate = startDate,
     endDate = endDate,
     statuses = statuses,
+    agencies = agencies,
     ada = ada,
     pada = pada,
     suspended = suspended,

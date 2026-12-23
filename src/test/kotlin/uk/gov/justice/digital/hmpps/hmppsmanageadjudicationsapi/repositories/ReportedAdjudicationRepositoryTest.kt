@@ -12,7 +12,9 @@ import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest
 import org.springframework.boot.jpa.test.autoconfigure.TestEntityManager
 import org.springframework.context.annotation.Import
+import org.springframework.data.domain.PageRequest
 import org.springframework.data.domain.Pageable
+import org.springframework.data.domain.Sort
 import org.springframework.security.test.context.support.WithMockUser
 import org.springframework.test.context.ActiveProfiles
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.config.AuditConfiguration
@@ -978,6 +980,119 @@ class ReportedAdjudicationRepositoryTest {
       pageable = Pageable.ofSize(10),
     )
     assertThat(response.content.size).isEqualTo(1)
+  }
+
+  @Test
+  fun `reports by prisoner at agencies include those made there or transferred there`() {
+    listOf(
+      Triple("AT_MDI", "MDI", null),
+      Triple("TO_MDI", "TJW", "MDI"),
+      Triple("AT_LEI", "LEI", null),
+    ).forEach { (chargeNumber, originatingAgency, overrideAgency) ->
+      reportedAdjudicationRepository.save(
+        entityBuilder.reportedAdjudication(offenderBookingId = 3L, chargeNumber = chargeNumber, prisonerNumber = "B12345").also {
+          it.hearings.clear()
+          it.status = ReportedAdjudicationStatus.CHARGE_PROVED
+          it.dateTimeOfDiscovery = LocalDateTime.now().minusDays(1)
+          it.originatingAgencyId = originatingAgency
+          it.overrideAgencyId = overrideAgency
+        },
+      )
+    }
+
+    val response = reportedAdjudicationRepository.findAdjudicationsForPrisonerAtAgencies(
+      prisonerNumber = "B12345",
+      agencies = listOf("MDI"),
+      statuses = listOf(ReportedAdjudicationStatus.CHARGE_PROVED.name),
+      startDate = LocalDateTime.now().minusYears(1),
+      endDate = LocalDateTime.now(),
+      pageable = Pageable.ofSize(10),
+    )
+    assertThat(response.content.map { it.chargeNumber }).containsExactlyInAnyOrder("AT_MDI", "TO_MDI")
+  }
+
+  @Test
+  fun `reports by prisoner at agencies with punishments`() {
+    listOf("MDI" to true, "MDI" to false, "LEI" to true).forEachIndexed { index, (agency, withAdditionalDays) ->
+      reportedAdjudicationRepository.save(
+        entityBuilder.reportedAdjudication(offenderBookingId = 3L, chargeNumber = "AGENCY_P_$index", prisonerNumber = "B12345").also {
+          it.hearings.clear()
+          it.status = ReportedAdjudicationStatus.CHARGE_PROVED
+          it.dateTimeOfDiscovery = LocalDateTime.now().minusDays(1)
+          it.originatingAgencyId = agency
+          it.clearPunishments()
+          if (withAdditionalDays) {
+            it.addPunishment(
+              Punishment(
+                type = PunishmentType.ADDITIONAL_DAYS,
+                schedule = mutableListOf(PunishmentSchedule(duration = 10)),
+              ),
+            )
+          }
+        },
+      )
+    }
+
+    val response = reportedAdjudicationRepository.findAdjudicationsForPrisonerAtAgenciesWithPunishments(
+      prisonerNumber = "B12345",
+      agencies = listOf("MDI"),
+      statuses = listOf(ReportedAdjudicationStatus.CHARGE_PROVED.name),
+      startDate = LocalDateTime.now().minusYears(1),
+      endDate = LocalDateTime.now(),
+      ada = true,
+      pada = false,
+      suspended = false,
+      pageable = Pageable.ofSize(10),
+    )
+    assertThat(response.content.map { it.chargeNumber }).containsExactly("AGENCY_P_0")
+  }
+
+  @Test
+  fun `reports by prisoner with punishments count each report once across pages`() {
+    listOf("MDI", "LEI").forEachIndexed { index, agency ->
+      reportedAdjudicationRepository.save(
+        entityBuilder.reportedAdjudication(offenderBookingId = 3L, chargeNumber = "PAGED_$index", prisonerNumber = "C12345").also {
+          it.hearings.clear()
+          it.status = ReportedAdjudicationStatus.CHARGE_PROVED
+          it.dateTimeOfDiscovery = LocalDateTime.now().minusDays(1L + index)
+          it.originatingAgencyId = agency
+          it.clearPunishments()
+          repeat(2) { _ ->
+            it.addPunishment(
+              Punishment(type = PunishmentType.ADDITIONAL_DAYS, schedule = mutableListOf(PunishmentSchedule(duration = 10))),
+            )
+          }
+        },
+      )
+    }
+    val firstPage = PageRequest.of(0, 1, Sort.by("date_time_of_discovery").descending())
+
+    val everyAgency = reportedAdjudicationRepository.findAdjudicationsForPrisonerWithPunishments(
+      prisonerNumber = "C12345",
+      statuses = listOf(ReportedAdjudicationStatus.CHARGE_PROVED.name),
+      startDate = LocalDateTime.now().minusYears(1),
+      endDate = LocalDateTime.now(),
+      ada = true,
+      pada = false,
+      suspended = false,
+      pageable = firstPage,
+    )
+    assertThat(everyAgency.content.map { it.chargeNumber }).containsExactly("PAGED_0")
+    assertThat(everyAgency.totalElements).isEqualTo(2)
+
+    val atAgencies = reportedAdjudicationRepository.findAdjudicationsForPrisonerAtAgenciesWithPunishments(
+      prisonerNumber = "C12345",
+      agencies = listOf("MDI", "LEI"),
+      statuses = listOf(ReportedAdjudicationStatus.CHARGE_PROVED.name),
+      startDate = LocalDateTime.now().minusYears(1),
+      endDate = LocalDateTime.now(),
+      ada = true,
+      pada = false,
+      suspended = false,
+      pageable = firstPage,
+    )
+    assertThat(atAgencies.content.map { it.chargeNumber }).containsExactly("PAGED_0")
+    assertThat(atAgencies.totalElements).isEqualTo(2)
   }
 
   @CsvSource(",1", "testing,0")
