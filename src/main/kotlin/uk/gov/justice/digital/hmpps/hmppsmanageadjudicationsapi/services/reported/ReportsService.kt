@@ -260,21 +260,21 @@ class ReportsService(
     pageable: Pageable,
   ): Page<ReportedAdjudicationDto> {
     val from = reportsFrom(startDate ?: minDate)
-    val to = reportsTo(endDate ?: LocalDate.now())
+    val until = (endDate ?: LocalDate.now()).plusDays(1).atStartOfDay()
     val statusNames = (statuses ?: ReportedAdjudicationStatus.entries).map { it.name }
     val withPunishments = ada || pada || suspended
     return when {
       agencies.isNullOrEmpty() && !withPunishments -> reportedAdjudicationRepository.findAdjudicationsForPrisoner(
         prisonerNumber = prisonerNumber,
         startDate = from,
-        endDate = to,
+        endDate = until,
         statuses = statusNames,
         pageable = pageable,
       )
       agencies.isNullOrEmpty() -> reportedAdjudicationRepository.findAdjudicationsForPrisonerWithPunishments(
         prisonerNumber = prisonerNumber,
         startDate = from,
-        endDate = to,
+        endDate = until,
         statuses = statusNames,
         ada = ada,
         pada = pada,
@@ -285,7 +285,7 @@ class ReportsService(
         prisonerNumber = prisonerNumber,
         agencies = agencies,
         startDate = from,
-        endDate = to,
+        endDate = until,
         statuses = statusNames,
         pageable = pageable,
       )
@@ -293,7 +293,7 @@ class ReportsService(
         prisonerNumber = prisonerNumber,
         agencies = agencies,
         startDate = from,
-        endDate = to,
+        endDate = until,
         statuses = statusNames,
         ada = ada,
         pada = pada,
