@@ -7,6 +7,8 @@ import org.junit.jupiter.api.Test
 import org.mockito.kotlin.any
 import org.mockito.kotlin.anyOrNull
 import org.mockito.kotlin.atLeastOnce
+import org.mockito.kotlin.eq
+import org.mockito.kotlin.isNull
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
 import org.springframework.boot.security.autoconfigure.SecurityAutoConfiguration
@@ -358,6 +360,7 @@ class ReportsControllerTest : TestControllerBase() {
           anyOrNull(),
           anyOrNull(),
           any(),
+          anyOrNull(),
           any(),
           any(),
           any(),
@@ -387,6 +390,7 @@ class ReportsControllerTest : TestControllerBase() {
         anyOrNull(),
         anyOrNull(),
         any(),
+        isNull(),
         any(),
         any(),
         any(),
@@ -394,9 +398,27 @@ class ReportsControllerTest : TestControllerBase() {
       )
     }
 
-    private fun getAdjudicationHistory(): ResultActions = mockMvc
+    @Test
+    @WithMockUser(username = "ITAG_USER", authorities = ["ROLE_VIEW_ADJUDICATIONS"])
+    fun `passes on the agencies to filter by`() {
+      getAdjudicationHistory("&agency=MDI,LEI").andExpect(MockMvcResultMatchers.status().isOk)
+
+      verify(reportsService).getAdjudicationsForPrisoner(
+        any(),
+        anyOrNull(),
+        anyOrNull(),
+        any(),
+        eq(listOf("MDI", "LEI")),
+        any(),
+        any(),
+        any(),
+        any(),
+      )
+    }
+
+    private fun getAdjudicationHistory(extraParameters: String = ""): ResultActions = mockMvc
       .perform(
-        MockMvcRequestBuilders.get("/reported-adjudications/bookings/prisoner/AY12345?status=UNSCHEDULED,SCHEDULED&page=0&size=20&sort=date_time_of_discovery,DESC")
+        MockMvcRequestBuilders.get("/reported-adjudications/bookings/prisoner/AY12345?status=UNSCHEDULED,SCHEDULED&page=0&size=20&sort=date_time_of_discovery,DESC$extraParameters")
           .header("Content-Type", "application/json"),
       )
   }

@@ -18,6 +18,7 @@ import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.services.Locatio
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.services.PrisonerResponse
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.services.PrisonerSearchService
 import uk.gov.justice.digital.hmpps.hmppsmanageadjudicationsapi.utils.LOCATION_UUID_3
+import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
 @Import(TestOAuth2Config::class)
@@ -401,6 +402,62 @@ class ReportsIntTest : SqsIntegrationTestBase() {
       .expectStatus().isOk
       .expectBody()
       .jsonPath("$.content.size()").isEqualTo(1)
+  }
+
+  @Test
+  fun `get reports for prisoner at an agency, a page at a time`() {
+    listOf(0L, 1L).forEach { plusDays ->
+      val testData = IntegrationTestData.getDefaultAdjudication(prisonerNumber = "AGENCY", plusDays = plusDays)
+      initDataForUnScheduled(testData = testData).createHearing(oicHearingType = OicHearingType.INAD_ADULT)
+        .createChargeProved().createPunishments(punishmentType = PunishmentType.ADDITIONAL_DAYS)
+    }
+    val agencyId = IntegrationTestData.DEFAULT_AGENCY_ID
+
+    listOf("", "&ada=true").forEach { punishmentFilter ->
+      webTestClient.get()
+        .uri("/reported-adjudications/bookings/prisoner/AGENCY?status=CHARGE_PROVED&agency=$agencyId$punishmentFilter&page=1&size=1&sort=date_time_of_discovery,DESC")
+        .headers(setHeaders(username = "P_NESS"))
+        .exchange()
+        .expectStatus().isOk
+        .expectBody()
+        .jsonPath("$.content.size()").isEqualTo(1)
+        .jsonPath("$.totalElements").isEqualTo(2)
+    }
+
+    webTestClient.get()
+      .uri("/reported-adjudications/bookings/prisoner/AGENCY?status=CHARGE_PROVED&agency=XYZ&ada=true&page=0&size=20")
+      .headers(setHeaders(username = "P_NESS"))
+      .exchange()
+      .expectStatus().isOk
+      .expectBody()
+      .jsonPath("$.totalElements").isEqualTo(0)
+  }
+
+  @Test
+  fun `get reports for prisoner includes the whole of the first and last day and nothing after`() {
+    val firstDay = LocalDate.of(2010, 11, 13)
+    val lastDay = firstDay.plusDays(1)
+    listOf(
+      firstDay.atStartOfDay().minusSeconds(1),
+      firstDay.atStartOfDay(),
+      lastDay.atTime(23, 59, 59),
+      lastDay.plusDays(1).atStartOfDay(),
+    ).forEach { discovered ->
+      // the test data sets the discovery one day after the incident
+      val testData = IntegrationTestData.getDefaultAdjudication(prisonerNumber = "MIDNITE", dateTimeOfIncident = discovered.minusDays(1))
+      initDataForUnScheduled(testData = testData).createHearing(oicHearingType = OicHearingType.INAD_ADULT)
+        .createChargeProved().createPunishments(punishmentType = PunishmentType.ADDITIONAL_DAYS)
+    }
+
+    listOf("", "&ada=true", "&agency=${IntegrationTestData.DEFAULT_AGENCY_ID}", "&agency=${IntegrationTestData.DEFAULT_AGENCY_ID}&ada=true").forEach { filters ->
+      webTestClient.get()
+        .uri("/reported-adjudications/bookings/prisoner/MIDNITE?status=CHARGE_PROVED&startDate=$firstDay&endDate=$lastDay$filters&page=0&size=20&sort=date_time_of_discovery,ASC")
+        .headers(setHeaders(username = "P_NESS"))
+        .exchange()
+        .expectStatus().isOk
+        .expectBody()
+        .jsonPath("$.content[*].incidentDetails.dateTimeOfDiscovery").isEqualTo(listOf("2010-11-13T00:00:00", "2010-11-14T23:59:59"))
+    }
   }
 
   @Test

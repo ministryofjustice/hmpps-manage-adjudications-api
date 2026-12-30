@@ -10,6 +10,8 @@ import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.CsvSource
 import org.mockito.kotlin.any
 import org.mockito.kotlin.atLeastOnce
+import org.mockito.kotlin.eq
+import org.mockito.kotlin.never
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
 import org.springframework.data.domain.Page
@@ -548,6 +550,100 @@ class ReportsServiceTest : ReportedAdjudicationTestBase() {
       )
 
       assertThat(response.content.size).isEqualTo(1)
+    }
+
+    @Test
+    fun `gets reports at the given agencies`() {
+      whenever(
+        reportedAdjudicationRepository.findAdjudicationsForPrisonerAtAgencies(any(), any(), any(), any(), any(), any()),
+      ).thenReturn(PageImpl(listOf(entityBuilder.reportedAdjudication())))
+
+      val response = reportsService.getAdjudicationsForPrisoner(
+        prisonerNumber = "A1234",
+        statuses = listOf(ReportedAdjudicationStatus.SCHEDULED),
+        agencies = listOf("MDI", "LEI"),
+        ada = false,
+        pada = false,
+        suspended = false,
+        pageable = Pageable.ofSize(20).withPage(0),
+      )
+
+      verify(reportedAdjudicationRepository).findAdjudicationsForPrisonerAtAgencies(
+        eq("A1234"),
+        eq(listOf("MDI", "LEI")),
+        any(),
+        any(),
+        any(),
+        any(),
+      )
+      assertThat(response.content.size).isEqualTo(1)
+    }
+
+    @Test
+    fun `gets reports with punishments at the given agencies`() {
+      whenever(
+        reportedAdjudicationRepository.findAdjudicationsForPrisonerAtAgenciesWithPunishments(
+          any(),
+          any(),
+          any(),
+          any(),
+          any(),
+          any(),
+          any(),
+          any(),
+          any(),
+        ),
+      ).thenReturn(PageImpl(listOf(entityBuilder.reportedAdjudication())))
+
+      val response = reportsService.getAdjudicationsForPrisoner(
+        prisonerNumber = "A1234",
+        statuses = listOf(ReportedAdjudicationStatus.SCHEDULED),
+        agencies = listOf("MDI"),
+        ada = false,
+        pada = false,
+        suspended = true,
+        pageable = Pageable.ofSize(20).withPage(0),
+      )
+
+      verify(reportedAdjudicationRepository).findAdjudicationsForPrisonerAtAgenciesWithPunishments(
+        eq("A1234"),
+        eq(listOf("MDI")),
+        any(),
+        any(),
+        any(),
+        eq(false),
+        eq(false),
+        eq(true),
+        any(),
+      )
+      assertThat(response.content.size).isEqualTo(1)
+    }
+
+    @Test
+    fun `treats an empty list of agencies as every agency`() {
+      whenever(
+        reportedAdjudicationRepository.findAdjudicationsForPrisoner(any(), any(), any(), any(), any()),
+      ).thenReturn(PageImpl(listOf(entityBuilder.reportedAdjudication())))
+
+      reportsService.getAdjudicationsForPrisoner(
+        prisonerNumber = "A1234",
+        statuses = null,
+        agencies = emptyList(),
+        ada = false,
+        pada = false,
+        suspended = false,
+        pageable = Pageable.ofSize(20).withPage(0),
+      )
+
+      verify(reportedAdjudicationRepository).findAdjudicationsForPrisoner(any(), any(), any(), any(), any())
+      verify(reportedAdjudicationRepository, never()).findAdjudicationsForPrisonerAtAgencies(
+        any(),
+        any(),
+        any(),
+        any(),
+        any(),
+        any(),
+      )
     }
   }
 
