@@ -25,6 +25,7 @@ class WebClientConfigTest {
       "hmpps.auth.url=http://localhost:8090/auth",
       "prison.location.api.endpoint.url=http://localhost:8092",
       "prison.prisoner-search.api.endpoint.url=http://localhost:8093",
+      "prison.person-location.api.endpoint.url=http://localhost:8094",
     )
     .withConfiguration(AutoConfigurations.of(HmppsWebClientConfiguration::class.java))
     .withUserConfiguration(WebClientConfig::class.java)
@@ -36,6 +37,14 @@ class WebClientConfigTest {
       assertThat(context).hasSingleBean(OAuth2AuthorizedClientManager::class.java)
       assertThat(context.getBean(OAuth2AuthorizedClientManager::class.java))
         .isInstanceOf(AuthorizedClientServiceOAuth2AuthorizedClientManager::class.java)
+    }
+  }
+
+  @Test
+  fun `creates the Person Location API web client`() {
+    contextRunner.run { context ->
+      assertThat(context).hasNotFailed()
+      assertThat(context).hasBean("personLocationWebClient")
     }
   }
 }
